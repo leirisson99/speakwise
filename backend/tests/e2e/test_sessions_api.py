@@ -150,3 +150,19 @@ def test_upload_no_limite_e_aceito(settings: Settings, dobles: Dobles) -> None:
     resposta = client.post("/sessions", files={"audio": ("t.webm", b"x" * 10, "audio/webm")})
 
     assert resposta.status_code == 201
+
+
+def test_get_devolve_a_mesma_sessao_criada(client_com_dobles: TestClient) -> None:
+    criada = client_com_dobles.post("/sessions", files=AUDIO, data={"texto_id": "cafe"}).json()
+
+    resposta = client_com_dobles.get(f"/sessions/{criada['id']}")
+
+    assert resposta.status_code == 200
+    assert resposta.json() == criada
+
+
+def test_get_de_sessao_inexistente_devolve_404_com_erro(client_com_dobles: TestClient) -> None:
+    resposta = client_com_dobles.get("/sessions/nao-existe")
+
+    assert resposta.status_code == 404
+    assert resposta.json() == {"erro": "Sessão não encontrada."}

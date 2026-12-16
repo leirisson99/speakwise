@@ -1,7 +1,13 @@
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-from speakwise.domain.errors import AudioTooLarge, InvalidAudio, InvalidBodySamples, SpeakwiseError
+from speakwise.domain.errors import (
+    AudioTooLarge,
+    InvalidAudio,
+    InvalidBodySamples,
+    SessionNotFound,
+    SpeakwiseError,
+)
 
 STATUS_PADRAO = 500
 
@@ -10,6 +16,7 @@ STATUS_POR_ERRO: dict[type[SpeakwiseError], int] = {
     AudioTooLarge: 413,
     InvalidAudio: 415,
     InvalidBodySamples: 422,
+    SessionNotFound: 404,
 }
 
 

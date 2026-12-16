@@ -60,7 +60,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T17 — Tamanho máximo do upload** (RF-12, CA-12)
   - Testes: `::test_upload_acima_do_limite_devolve_413_e_nao_grava`, `::test_upload_no_limite_e_aceito`. Inclui `Settings.max_audio_mb`, `max_take_seconds`.
   - Commit: `feat: limita o tamanho do áudio enviado`
-- [ ] **T18 — `GET /sessions/{id}`** (RF-08, CA-09)
+- [x] **T18 — `GET /sessions/{id}`** (RF-08, CA-09)
   - Testes: `::test_devolve_a_sessao_salva`, `::test_inexistente_devolve_404_com_erro`.
   - Commit: `feat: GET /sessions/{id}`
 - [ ] **T19 — Mapeamento de erros** (RF-09)

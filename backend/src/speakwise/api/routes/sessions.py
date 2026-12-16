@@ -24,3 +24,11 @@ def criar_sessao(
         amostras_corporais=interpretar_corpo(envio.corpo),
     )
     return para_resposta(container.analyze_take.executar(entrada))
+
+
+@router.get("/sessions/{id_sessao}")
+def obter_sessao(
+    id_sessao: str,
+    container: Annotated[Container, Depends(get_container)],
+) -> SessionResponse:
+    return para_resposta(container.get_session.executar(id_sessao))

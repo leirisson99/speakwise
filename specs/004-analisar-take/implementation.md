@@ -107,3 +107,8 @@ Diário de 2026-12-15.
 - Testes: upload de 11 bytes com limite de 10 devolve 413 sem gravar nada; 10 bytes é aceito; `Settings.max_audio_mb` tem padrão 25.
 - Vermelho: 3 falhas e 21 erros de coleta (o `Container` ainda não tinha `max_audio_bytes`). Verde: `Settings.max_audio_mb` (e `MAX_AUDIO_MB` no `.env.example`), `Container.max_audio_bytes`, `ler_audio` (lê no máximo `limite + 1` bytes) e `AudioTooLarge` mapeado para 413.
 - Limitação conhecida: o Starlette já recebeu o corpo multipart (em arquivo temporário) antes da rota rodar; o teto impede carregar o áudio na memória e persistir sessão, mas não evita o recebimento em si. Aceitável para uso local.
+
+## T18 — `GET /sessions/{id}` (CA-09)
+
+- Testes: o GET devolve exatamente o corpo do POST; id inexistente devolve 404 com `{"erro": "Sessão não encontrada."}`.
+- Vermelho: 2 falhas (rota inexistente). Verde: rota `obter_sessao`; `SessionNotFound` mapeado para 404.
