@@ -50,3 +50,11 @@ Diário de 2026-12-15.
 - Testes: sessão salva é devolvida, id inexistente lança `SessionNotFound`, lista do catálogo (cheia e vazia).
 - Vermelho: `ModuleNotFoundError` nos dois casos de uso. Verde: `GetSession`, `ListPracticeTexts`, `SessionNotFound`.
 - Marco: camada de aplicação concluída; cobertura de `application/` conferida abaixo.
+
+## T9 — Repositório SQLite (CA-05)
+
+- Testes (`tests/integration/`): ida e volta com comparação e corpo (todas as listas e o enum `FaixaRitmo`), ida e volta sem comparação nem corpo, id inexistente devolve `None`, cria pasta e tabela ao construir, reabrir o repositório mantém as sessões, salvar o mesmo id substitui. Em `test_settings.py`: `sqlite_path` relativo, absoluto e rejeição de outro banco.
+- Vermelho: `ModuleNotFoundError: ...sqlite_session_repository`.
+- Verde: `SqliteSessionRepository` (`sqlite3` da biblioteca padrão, uma conexão por operação, tabela `sessions` com índice em `criada_em`), `SessionRecordMapper` (colunas simples e JSON para métricas) e `Settings.sqlite_path`.
+- Refatoração: `_json` do mapper simplificado (recebe o dicionário pronto), com os testes verdes.
+- Correção durante o ciclo: o teste retornava `object` com `type: ignore`; passou a retornar `PracticeSession`.

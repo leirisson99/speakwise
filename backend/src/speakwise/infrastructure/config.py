@@ -19,3 +19,10 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///data/speakwise.db"
     audio_storage_dir: Path = Path("data/audio")
     frontend_origin: str = "http://localhost:3000"
+
+    @property
+    def sqlite_path(self) -> Path:
+        prefixo = "sqlite:///"
+        if not self.database_url.startswith(prefixo):
+            raise ValueError("Só há suporte a banco sqlite (sqlite:///caminho).")
+        return Path(self.database_url.removeprefix(prefixo))

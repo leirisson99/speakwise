@@ -31,7 +31,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
   - Commit: `feat: casos de uso GetSession e ListPracticeTexts`
 
 **Infraestrutura**
-- [ ] **T9 — Repositório SQLite** (RF-05, CA-05)
+- [x] **T9 — Repositório SQLite** (RF-05, CA-05)
   - Testes: `test_sqlite_session_repository.py::test_ida_e_volta_com_comparacao_e_corpo`, `::test_ida_e_volta_sem_comparacao_nem_corpo`, `::test_buscar_inexistente_devolve_none`, `::test_cria_a_tabela_ao_construir`. Inclui `Settings.sqlite_path`.
   - Commit: `feat: SqliteSessionRepository`
 - [ ] **T10 — Armazenamento de áudio** (RF-06)

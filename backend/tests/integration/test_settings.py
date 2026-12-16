@@ -50,3 +50,22 @@ def test_nao_expoe_a_chave_na_representacao(monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.setenv("OPENROUTER_API_KEY", "segredo")
 
     assert "segredo" not in repr(Settings(_env_file=None))
+
+
+def test_sqlite_path_de_url_relativa() -> None:
+    settings = Settings(_env_file=None, database_url="sqlite:///data/speakwise.db")
+
+    assert settings.sqlite_path == Path("data/speakwise.db")
+
+
+def test_sqlite_path_de_url_absoluta() -> None:
+    settings = Settings(_env_file=None, database_url="sqlite:////var/dados/speakwise.db")
+
+    assert settings.sqlite_path == Path("/var/dados/speakwise.db")
+
+
+def test_sqlite_path_rejeita_outro_banco() -> None:
+    settings = Settings(_env_file=None, database_url="postgresql://localhost/speakwise")
+
+    with pytest.raises(ValueError, match="sqlite"):
+        _ = settings.sqlite_path
