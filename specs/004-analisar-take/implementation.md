@@ -21,3 +21,8 @@ Diário de 2026-12-15.
 - Verde: portas `AudioStorage`, `SessionRepository`, `TextCatalog`, `Clock`, `IdGenerator`; DTO `AnalyzeTakeInput`; `AnalyzeTakePorts`, `AnalyzeTakeRules` e `AnalyzeTake`; erro `PracticeTextNotFound` (antecipado, mas ainda não lançado). Fakes em `tests/fakes.py`: `InMemorySessionRepository`, `InMemoryAudioStorage`, `InMemoryTextCatalog`, `FixedClock`, `SequentialIdGenerator`.
 - Deixado de propósito para as próximas tarefas: texto inexistente ainda não dá erro (T5), falha de transcrição ainda não remove o áudio (T6) e o limite de duração ainda não existe (T7).
 - Correção durante o ciclo: o teste usava um atributo inventado (`caminho_audio_como_path`); trocado por `Path(sessao.caminho_audio)` antes de implementar.
+
+## T4 — Sem texto de referência
+
+- Teste: `test_sem_texto_a_sessao_nao_tem_comparacao`.
+- **Sem vermelho:** passou de primeira, porque a T3 já tratava `texto_id` ausente. Teste de caracterização que trava o CA-02.

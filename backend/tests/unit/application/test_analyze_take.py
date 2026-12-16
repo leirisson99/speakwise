@@ -85,3 +85,12 @@ def test_transcreve_o_arquivo_que_o_armazenamento_guardou() -> None:
     sessao = cenario.caso_de_uso.executar(entrada())
 
     assert cenario.transcritor.caminhos_recebidos == [Path(sessao.caminho_audio)]
+
+
+def test_sem_texto_a_sessao_nao_tem_comparacao() -> None:
+    cenario = montar()
+
+    sessao = cenario.caso_de_uso.executar(entrada())
+
+    assert sessao.texto_id is None
+    assert sessao.comparacao is None

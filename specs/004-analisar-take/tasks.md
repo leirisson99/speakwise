@@ -14,7 +14,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T3 — `AnalyzeTake` com referência** (RF-03, CA-01)
   - Teste: `test_analyze_take.py::test_sessao_salva_tem_metricas_de_fala_e_clareza`. Cria portas, DTO, fakes e o erro `PracticeTextNotFound`.
   - Commit: `feat: caso de uso AnalyzeTake`
-- [ ] **T4 — Sem texto de referência** (CA-02)
+- [x] **T4 — Sem texto de referência** (CA-02)
   - Teste: `::test_sem_texto_a_sessao_nao_tem_comparacao`.
   - Commit: `test: AnalyzeTake sem texto de referência`
 - [ ] **T5 — Texto inexistente** (CA-03)
