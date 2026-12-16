@@ -44,3 +44,9 @@ Diário de 2026-12-15.
 - Testes: take de 300,1 s com limite de 300 s lança `TakeTooLong`, não persiste e remove o áudio; take de exatamente 300 s é aceito.
 - Vermelho: 1 falha (o take longo era aceito); o teste do limite exato já passava. Verde: a checagem entrou em `_transcrever`, dentro do mesmo `try`, para reaproveitar a remoção do áudio.
 - `TakeTooLong` criado em `domain/errors.py`.
+
+## T8 — `GetSession` e `ListPracticeTexts`
+
+- Testes: sessão salva é devolvida, id inexistente lança `SessionNotFound`, lista do catálogo (cheia e vazia).
+- Vermelho: `ModuleNotFoundError` nos dois casos de uso. Verde: `GetSession`, `ListPracticeTexts`, `SessionNotFound`.
+- Marco: camada de aplicação concluída; cobertura de `application/` conferida abaixo.

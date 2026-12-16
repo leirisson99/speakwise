@@ -24,3 +24,7 @@ class PracticeTextNotFound(SpeakwiseError):
 
 class TakeTooLong(SpeakwiseError):
     """O take passa da duração máxima permitida."""
+
+
+class SessionNotFound(SpeakwiseError):
+    """A sessão pedida não existe."""

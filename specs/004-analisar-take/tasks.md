@@ -26,7 +26,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T7 — Take longo demais** (RF-11, CA-11)
   - Testes: `::test_take_acima_do_limite_lanca_erro_e_remove_o_audio`, `::test_take_exatamente_no_limite_e_aceito`.
   - Commit: `feat: limita a duração do take`
-- [ ] **T8 — `GetSession` e `ListPracticeTexts`** (RF-04, CA-09, CA-10 na aplicação)
+- [x] **T8 — `GetSession` e `ListPracticeTexts`** (RF-04, CA-09, CA-10 na aplicação)
   - Testes: `test_get_session.py::test_devolve_a_sessao_salva`, `::test_inexistente_lanca_session_not_found`; `test_list_practice_texts.py::test_lista_os_textos_do_catalogo`.
   - Commit: `feat: casos de uso GetSession e ListPracticeTexts`
 
