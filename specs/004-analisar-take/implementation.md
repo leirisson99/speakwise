@@ -96,3 +96,8 @@ Diário de 2026-12-15.
 - Vermelho: 9 falhas. Verde: `SecondSampleIn` (limites 0 a 1), `interpretar_corpo` (traduz `ValidationError` do Pydantic em `InvalidBodySamples`) e `InvalidBodySamples` mapeado para 422 em `STATUS_POR_ERRO`.
 - Refatoração: a rota ficou com 4 parâmetros (limite do CLAUDE.md: 3). Os campos do formulário foram agrupados em `EnvioDeTake`/`receber_envio` (`api/audio_upload.py`), e a rota ficou com 2.
 - O mapeamento dos demais erros continua na T19.
+
+## T16 — Só áudio (RF-10, CA-08)
+
+- Testes: `video/webm`, `video/mp4`, `text/plain`, `application/octet-stream` e tipo vazio devolvem 415 sem salvar nada; `audio/webm;codecs=opus` é aceito.
+- Vermelho: 5 falhas. Verde: `receber_envio` lança `InvalidAudio` quando o tipo não começa com `audio/`; `InvalidAudio` mapeado para 415.

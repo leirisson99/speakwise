@@ -103,3 +103,25 @@ def test_corpo_vazio_equivale_a_sem_corpo(client_com_dobles: TestClient) -> None
 
     assert resposta.status_code == 201
     assert resposta.json()["amostras_corporais"] == []
+
+
+@pytest.mark.parametrize(
+    "tipo", ["video/webm", "video/mp4", "text/plain", "application/octet-stream", ""]
+)
+def test_arquivo_que_nao_e_audio_devolve_415(
+    client_com_dobles: TestClient, dobles: Dobles, tipo: str
+) -> None:
+    resposta = client_com_dobles.post("/sessions", files={"audio": ("x.bin", b"dados", tipo)})
+
+    assert resposta.status_code == 415
+    assert "erro" in resposta.json()
+    assert dobles.armazenamento.arquivos == {}
+    assert dobles.sessoes.sessoes == {}
+
+
+def test_tipo_audio_webm_com_codec_e_aceito(client_com_dobles: TestClient) -> None:
+    arquivo = {"audio": ("take.webm", b"dados", "audio/webm;codecs=opus")}
+
+    resposta = client_com_dobles.post("/sessions", files=arquivo)
+
+    assert resposta.status_code == 201

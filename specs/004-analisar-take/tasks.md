@@ -54,7 +54,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T15 — Amostras corporais** (CA-07)
   - Testes: `::test_corpo_valido_e_guardado_na_sessao`, `::test_proporcao_fora_de_0_a_1_devolve_422`, `::test_json_malformado_devolve_422`, `::test_campos_extras_do_corpo_sao_ignorados`.
   - Commit: `feat: POST /sessions aceita as amostras corporais`
-- [ ] **T16 — Só áudio** (RF-10, CA-08)
+- [x] **T16 — Só áudio** (RF-10, CA-08)
   - Testes: `::test_arquivo_de_video_devolve_415`, `::test_tipo_audio_webm_com_codec_e_aceito`.
   - Commit: `feat: rejeita uploads que não são áudio`
 - [ ] **T17 — Tamanho máximo do upload** (RF-12, CA-12)

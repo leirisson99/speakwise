@@ -3,6 +3,8 @@ from typing import Annotated
 
 from fastapi import File, Form, UploadFile
 
+from speakwise.domain.errors import InvalidAudio
+
 EXTENSAO_POR_TIPO = {
     "audio/webm": ".webm",
     "audio/ogg": ".ogg",
@@ -26,6 +28,9 @@ def receber_envio(
     texto_id: Annotated[str | None, Form()] = None,
     corpo: Annotated[str | None, Form()] = None,
 ) -> EnvioDeTake:
+    # Regra de privacidade do projeto: o backend só recebe áudio, nunca vídeo.
+    if not (audio.content_type or "").lower().startswith("audio/"):
+        raise InvalidAudio("Envie apenas áudio; o vídeo nunca sai do navegador.")
     return EnvioDeTake(audio=audio, texto_id=texto_id, corpo=corpo)
 
 
