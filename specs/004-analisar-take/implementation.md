@@ -119,3 +119,9 @@ Diário de 2026-12-15.
 - Vermelho: 5 falhas; `InvalidAudio` já estava mapeado desde a T16.
 - Verde: `STATUS_POR_ERRO` completo (`NoSpeechDetected`, `PracticeTextNotFound`, `TakeTooLong`, `InvalidValue`, além dos já registrados) e `tratar_requisicao_invalida` para o `RequestValidationError` do FastAPI.
 - Refatoração: o teste parametrizado ficou com 4 parâmetros; agrupei erro e status numa tupla.
+
+## T20 — Fluxo completo (CA-05 e CA-06 integrados)
+
+- Testes (`tests/e2e/test_sessions_flow.py`, SQLite e pasta de áudio reais em `tmp_path`, transcritor falso): POST e GET devolvem o mesmo corpo e o áudio fica gravado em disco; a sessão sobrevive a um novo app com o mesmo banco; falha de transcrição não deixa áudio nem sessão.
+- Vermelho: `TypeError: build_container() got an unexpected keyword argument 'transcriber'`. Verde: `build_container(settings, transcriber=None)` (para trocar só o Whisper nos testes de ponta a ponta, sem duplicar a composição).
+- Correção durante o ciclo: a frase de teste "me chamo assim né" contava dois vícios ("assim" também está na lista); o teste foi ajustado, o código não.

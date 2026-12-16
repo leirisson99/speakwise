@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from fastapi import Request
 
+from speakwise.application.ports.transcriber import Transcriber
 from speakwise.application.use_cases.analyze_take import (
     AnalyzeTake,
     AnalyzeTakePorts,
@@ -37,13 +38,16 @@ class Container:
     max_audio_bytes: int
 
 
-def build_container(settings: Settings) -> Container:
-    """Raiz de composição: a única função que conhece as implementações concretas."""
+def build_container(settings: Settings, transcriber: Transcriber | None = None) -> Container:
+    """Raiz de composição: a única função que conhece as implementações concretas.
+
+    `transcriber` existe para os testes de ponta a ponta trocarem só o Whisper.
+    """
     speech_config = SpeechConfig()
     sessoes = SqliteSessionRepository(settings.sqlite_path)
     textos = JsonTextCatalog(settings.texts_file)
     portas = AnalyzeTakePorts(
-        transcriber=build_whisper_transcriber(settings, speech_config),
+        transcriber=transcriber or build_whisper_transcriber(settings, speech_config),
         audio_storage=LocalAudioStorage(settings.audio_storage_dir),
         sessions=sessoes,
         texts=textos,

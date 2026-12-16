@@ -66,7 +66,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T19 — Mapeamento de erros** (RF-09)
   - Testes: um por erro (`NoSpeechDetected` 422, `InvalidAudio` 415, `PracticeTextNotFound` 404, `TakeTooLong` 422, `InvalidValue` 422) e `::test_parte_obrigatoria_ausente_devolve_422_com_erro` (sem CA novo).
   - Commit: `feat: traduz erros de domínio da análise em HTTP`
-- [ ] **T20 — Fluxo completo** (CA-05 e CA-06 integrados)
+- [x] **T20 — Fluxo completo** (CA-05 e CA-06 integrados)
   - Teste: `test_sessions_flow.py::test_post_e_get_usam_sqlite_e_audio_reais` (tmp_path, `FakeTranscriber`).
   - Commit: `test: fluxo completo de análise de take`
 
