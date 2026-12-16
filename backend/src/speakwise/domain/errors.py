@@ -1,2 +1,6 @@
 class SpeakwiseError(Exception):
     """Base dos erros de domínio; a mensagem é para o usuário, em português."""
+
+
+class InvalidValue(SpeakwiseError):
+    """Valor que viola uma invariante de um value object."""
