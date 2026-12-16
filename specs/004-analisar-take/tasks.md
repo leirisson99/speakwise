@@ -63,7 +63,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T18 — `GET /sessions/{id}`** (RF-08, CA-09)
   - Testes: `::test_devolve_a_sessao_salva`, `::test_inexistente_devolve_404_com_erro`.
   - Commit: `feat: GET /sessions/{id}`
-- [ ] **T19 — Mapeamento de erros** (RF-09)
+- [x] **T19 — Mapeamento de erros** (RF-09)
   - Testes: um por erro (`NoSpeechDetected` 422, `InvalidAudio` 415, `PracticeTextNotFound` 404, `TakeTooLong` 422, `InvalidValue` 422) e `::test_parte_obrigatoria_ausente_devolve_422_com_erro` (sem CA novo).
   - Commit: `feat: traduz erros de domínio da análise em HTTP`
 - [ ] **T20 — Fluxo completo** (CA-05 e CA-06 integrados)

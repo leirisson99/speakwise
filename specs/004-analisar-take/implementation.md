@@ -112,3 +112,10 @@ Diário de 2026-12-15.
 
 - Testes: o GET devolve exatamente o corpo do POST; id inexistente devolve 404 com `{"erro": "Sessão não encontrada."}`.
 - Vermelho: 2 falhas (rota inexistente). Verde: rota `obter_sessao`; `SessionNotFound` mapeado para 404.
+
+## T19 — Mapeamento de erros (RF-09)
+
+- Testes (`tests/e2e/test_error_mapping.py`): `NoSpeechDetected` 422, `InvalidAudio` 415, `InvalidValue` 422 (vindos do transcritor falso), texto inexistente 404, take acima do limite 422 sem deixar áudio nem sessão, e parte obrigatória ausente 422 com corpo `{"erro": "Requisição inválida: audio."}` (sem CA novo).
+- Vermelho: 5 falhas; `InvalidAudio` já estava mapeado desde a T16.
+- Verde: `STATUS_POR_ERRO` completo (`NoSpeechDetected`, `PracticeTextNotFound`, `TakeTooLong`, `InvalidValue`, além dos já registrados) e `tratar_requisicao_invalida` para o `RequestValidationError` do FastAPI.
+- Refatoração: o teste parametrizado ficou com 4 parâmetros; agrupei erro e status numa tupla.
