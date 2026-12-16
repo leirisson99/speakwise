@@ -44,7 +44,9 @@ class Dobles:
     sessoes: InMemorySessionRepository = field(default_factory=InMemorySessionRepository)
     catalogo: InMemoryTextCatalog = field(default_factory=lambda: InMemoryTextCatalog([TEXTO_CAFE]))
 
-    def container(self, limites: TakeLimits | None = None) -> Container:
+    def container(
+        self, limites: TakeLimits | None = None, max_audio_bytes: int = 25 * 1024 * 1024
+    ) -> Container:
         portas = AnalyzeTakePorts(
             transcriber=self.transcritor,
             audio_storage=self.armazenamento,
@@ -58,6 +60,7 @@ class Dobles:
             analyze_take=AnalyzeTake(portas, regras),
             get_session=GetSession(self.sessoes),
             list_practice_texts=ListPracticeTexts(self.catalogo),
+            max_audio_bytes=max_audio_bytes,
         )
 
 

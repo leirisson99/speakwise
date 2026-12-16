@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
-from speakwise.api.audio_upload import EnvioDeTake, extensao_do_tipo, receber_envio
+from speakwise.api.audio_upload import EnvioDeTake, extensao_do_tipo, ler_audio, receber_envio
 from speakwise.api.dependencies import Container, get_container
 from speakwise.api.schemas.sessions import SessionResponse, interpretar_corpo, para_resposta
 from speakwise.application.dto.analyze_take import AnalyzeTakeInput
@@ -18,7 +18,7 @@ def criar_sessao(
     # Função síncrona de propósito: o FastAPI a executa numa thread, e a transcrição
     # (CPU) não trava o servidor.
     entrada = AnalyzeTakeInput(
-        audio=envio.audio.file.read(),
+        audio=ler_audio(envio.audio, container.max_audio_bytes),
         extensao_audio=extensao_do_tipo(envio.audio.content_type),
         texto_id=envio.texto_id,
         amostras_corporais=interpretar_corpo(envio.corpo),

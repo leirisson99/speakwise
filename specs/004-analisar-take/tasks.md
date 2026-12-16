@@ -57,7 +57,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T16 — Só áudio** (RF-10, CA-08)
   - Testes: `::test_arquivo_de_video_devolve_415`, `::test_tipo_audio_webm_com_codec_e_aceito`.
   - Commit: `feat: rejeita uploads que não são áudio`
-- [ ] **T17 — Tamanho máximo do upload** (RF-12, CA-12)
+- [x] **T17 — Tamanho máximo do upload** (RF-12, CA-12)
   - Testes: `::test_upload_acima_do_limite_devolve_413_e_nao_grava`, `::test_upload_no_limite_e_aceito`. Inclui `Settings.max_audio_mb`, `max_take_seconds`.
   - Commit: `feat: limita o tamanho do áudio enviado`
 - [ ] **T18 — `GET /sessions/{id}`** (RF-08, CA-09)

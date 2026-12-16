@@ -34,6 +34,7 @@ class Container:
     analyze_take: AnalyzeTake
     get_session: GetSession
     list_practice_texts: ListPracticeTexts
+    max_audio_bytes: int
 
 
 def build_container(settings: Settings) -> Container:
@@ -58,6 +59,7 @@ def build_container(settings: Settings) -> Container:
         analyze_take=AnalyzeTake(portas, regras),
         get_session=GetSession(sessoes),
         list_practice_texts=ListPracticeTexts(textos),
+        max_audio_bytes=settings.max_audio_mb * 1024 * 1024,
     )
 
 

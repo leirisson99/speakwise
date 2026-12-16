@@ -3,6 +3,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+from speakwise.api.app import create_app
+from speakwise.infrastructure.config import Settings
 from tests.e2e.conftest import Dobles
 
 AUDIO = {"audio": ("take.webm", b"bytes-do-audio", "audio/webm")}
@@ -123,5 +125,28 @@ def test_tipo_audio_webm_com_codec_e_aceito(client_com_dobles: TestClient) -> No
     arquivo = {"audio": ("take.webm", b"dados", "audio/webm;codecs=opus")}
 
     resposta = client_com_dobles.post("/sessions", files=arquivo)
+
+    assert resposta.status_code == 201
+
+
+def client_com_limite(settings: Settings, dobles: Dobles, limite_bytes: int) -> TestClient:
+    return TestClient(create_app(settings, dobles.container(max_audio_bytes=limite_bytes)))
+
+
+def test_upload_acima_do_limite_devolve_413_e_nao_grava(settings: Settings, dobles: Dobles) -> None:
+    client = client_com_limite(settings, dobles, limite_bytes=10)
+
+    resposta = client.post("/sessions", files={"audio": ("t.webm", b"x" * 11, "audio/webm")})
+
+    assert resposta.status_code == 413
+    assert "erro" in resposta.json()
+    assert dobles.armazenamento.arquivos == {}
+    assert dobles.sessoes.sessoes == {}
+
+
+def test_upload_no_limite_e_aceito(settings: Settings, dobles: Dobles) -> None:
+    client = client_com_limite(settings, dobles, limite_bytes=10)
+
+    resposta = client.post("/sessions", files={"audio": ("t.webm", b"x" * 10, "audio/webm")})
 
     assert resposta.status_code == 201

@@ -101,3 +101,9 @@ Diário de 2026-12-15.
 
 - Testes: `video/webm`, `video/mp4`, `text/plain`, `application/octet-stream` e tipo vazio devolvem 415 sem salvar nada; `audio/webm;codecs=opus` é aceito.
 - Vermelho: 5 falhas. Verde: `receber_envio` lança `InvalidAudio` quando o tipo não começa com `audio/`; `InvalidAudio` mapeado para 415.
+
+## T17 — Tamanho máximo do upload (RF-12, CA-12)
+
+- Testes: upload de 11 bytes com limite de 10 devolve 413 sem gravar nada; 10 bytes é aceito; `Settings.max_audio_mb` tem padrão 25.
+- Vermelho: 3 falhas e 21 erros de coleta (o `Container` ainda não tinha `max_audio_bytes`). Verde: `Settings.max_audio_mb` (e `MAX_AUDIO_MB` no `.env.example`), `Container.max_audio_bytes`, `ler_audio` (lê no máximo `limite + 1` bytes) e `AudioTooLarge` mapeado para 413.
+- Limitação conhecida: o Starlette já recebeu o corpo multipart (em arquivo temporário) antes da rota rodar; o teto impede carregar o áudio na memória e persistir sessão, mas não evita o recebimento em si. Aceitável para uso local.

@@ -69,3 +69,7 @@ def test_sqlite_path_rejeita_outro_banco() -> None:
 
     with pytest.raises(ValueError, match="sqlite"):
         _ = settings.sqlite_path
+
+
+def test_limite_de_audio_padrao_e_25_mb() -> None:
+    assert Settings(_env_file=None).max_audio_mb == 25

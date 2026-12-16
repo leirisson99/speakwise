@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     frontend_origin: str = "http://localhost:3000"
     texts_file: Path = Path("textos/textos.json")
     max_take_seconds: float = 300.0
+    max_audio_mb: int = 25
 
     @property
     def sqlite_path(self) -> Path:

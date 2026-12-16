@@ -32,3 +32,7 @@ class SessionNotFound(SpeakwiseError):
 
 class InvalidBodySamples(SpeakwiseError):
     """As amostras corporais enviadas estão malformadas ou fora dos limites."""
+
+
+class AudioTooLarge(SpeakwiseError):
+    """O áudio enviado passa do tamanho máximo permitido."""

@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import File, Form, UploadFile
 
-from speakwise.domain.errors import InvalidAudio
+from speakwise.domain.errors import AudioTooLarge, InvalidAudio
 
 EXTENSAO_POR_TIPO = {
     "audio/webm": ".webm",
@@ -38,3 +38,11 @@ def extensao_do_tipo(content_type: str | None) -> str:
     """O PyAV identifica o formato pelo conteúdo; a extensão é só para organizar a pasta."""
     tipo = (content_type or "").split(";")[0].strip().lower()
     return EXTENSAO_POR_TIPO.get(tipo, EXTENSAO_PADRAO)
+
+
+def ler_audio(audio: UploadFile, limite_bytes: int) -> bytes:
+    """Lê no máximo `limite_bytes + 1` bytes: o suficiente para saber se passou do teto."""
+    conteudo = audio.file.read(limite_bytes + 1)
+    if len(conteudo) > limite_bytes:
+        raise AudioTooLarge("O áudio enviado passa do tamanho máximo permitido.")
+    return conteudo
