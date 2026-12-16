@@ -1,0 +1,21 @@
+from pathlib import Path
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# O .env fica na raiz do repositório; caminho calculado a partir deste arquivo
+# para funcionar qualquer que seja o diretório de onde o uvicorn é iniciado.
+REPO_ROOT = Path(__file__).resolve().parents[4]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=REPO_ROOT / ".env", extra="ignore")
+
+    openrouter_api_key: SecretStr = SecretStr("")
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_model: str = "anthropic/claude-sonnet-4.5"
+    whisper_model: str = "small"
+    whisper_compute_type: str = "int8"
+    database_url: str = "sqlite:///data/speakwise.db"
+    audio_storage_dir: Path = Path("data/audio")
+    frontend_origin: str = "http://localhost:3000"
