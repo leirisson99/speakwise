@@ -4,3 +4,7 @@ class SpeakwiseError(Exception):
 
 class InvalidValue(SpeakwiseError):
     """Valor que viola uma invariante de um value object."""
+
+
+class EmptyReference(SpeakwiseError):
+    """O texto de referência não tem nenhuma palavra."""
