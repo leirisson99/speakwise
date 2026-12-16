@@ -37,6 +37,7 @@ addopts = "-ra --strict-markers"
 markers = [
   "integration: usa infraestrutura real (SQLite em arquivo, whisper, disco)",
   "e2e: API completa via TestClient",
+  "whisper: carrega um modelo real do Whisper (lento); exclua com -m \"not whisper\"",
 ]
 
 [tool.coverage.run]

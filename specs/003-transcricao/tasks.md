@@ -29,7 +29,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
 - [x] **T8 — Fábrica a partir das Settings** (RF-03)
   - Teste: `::test_build_usa_modelo_e_compute_type_das_settings` (loader falso, sem baixar modelo).
   - Commit: `feat: build_whisper_transcriber`
-- [ ] **T9 — Whisper real** (CA-02, CA-03; **depende da sua gravação**)
+- [ ] **T9 — Whisper real** (CA-02, CA-03; **depende da sua gravação**) — _parcial: silêncio feito; os dois testes de fala estão pulados até existir `fala_curta.webm`_
   - Testes (`@pytest.mark.whisper`, modelo `base`): `::test_silencio_gerado_por_codigo_lanca_no_speech_detected`, `::test_fala_curta_devolve_palavras_com_tempos_validos`, `::test_fala_curta_contem_a_frase_esperada`.
   - Spike: comparar `vad_filter` ligado e desligado; registrar a decisão em `implementation.md`.
   - Commit: `test: transcrição com Whisper real`

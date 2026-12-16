@@ -52,3 +52,11 @@ Sem trabalho iniciado.
 - Testes: `build_whisper_transcriber` usa modelo e `compute_type` das `Settings` (classe de modelo falsa; nada é baixado nem carregado na construção) e passa os vícios da `SpeechConfig` ao prompt.
 - Vermelho: `ImportError: cannot import name 'build_whisper_transcriber'`.
 - Verde: fábrica com a classe do modelo injetável (padrão `WhisperModel`), `device="cpu"`.
+
+## T9 — Whisper real (2026-12-15) — **parcial**
+
+- Testes: `tests/integration/test_whisper_real.py` (marcadores `integration` e `whisper`, modelo `base` do cache local com `local_files_only=True`). Silêncio gerado por código lança `NoSpeechDetected` (CA-03, **passa**). Os dois testes de fala (CA-02) estão escritos e **pulados** com motivo explícito, porque faltam `tests/fixtures/fala_curta.webm` e `fala_curta.txt`.
+- Sem vermelho no silêncio: passou de primeira, porque a T6 já lança `NoSpeechDetected` e o Whisper não devolveu segmentos. É teste de caracterização.
+- Spike do `vad_filter` (parcial): em silêncio digital, `base` não devolve segmentos nem com o filtro ligado nem desligado. A comparação que importa (o filtro cortar "hum" e "né"?) exige a gravação com hesitações. Decisão pendente: manter `vad_filter=True`.
+- Marcador `whisper` registrado no `pyproject.toml`.
+- **Pendente do usuário:** gravar ~5 s de fala em português, de preferência com um "hum" ou "né", e escrever a frase em `fala_curta.txt`.
