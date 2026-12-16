@@ -3,7 +3,7 @@
 Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho → verde → refatorar e termina em commit. Ports e fakes nascem na tarefa que primeiro precisa deles.
 
 **Domínio**
-- [ ] **T1 — `SecondSample`** (RF-01, CA-07 no domínio)
+- [x] **T1 — `SecondSample`** (RF-01, CA-07 no domínio)
   - Testes: `test_second_sample.py::test_rejeita_proporcao_fora_de_0_a_1` (por campo), `::test_rejeita_segundo_negativo`, `::test_e_imutavel`.
   - Commit: `feat: value object SecondSample`
 - [ ] **T2 — `TakeLimits` e `PracticeSession`** (RF-02, RF-11)
