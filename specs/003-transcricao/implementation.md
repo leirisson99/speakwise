@@ -8,3 +8,10 @@ Sem trabalho iniciado.
 - Vermelho: `ModuleNotFoundError: speakwise.application.ports.transcriber`.
 - Verde: `Transcricao` e `Transcriber` (`Protocol`) em `application/ports/transcriber.py`; `NoSpeechDetected` e `InvalidAudio` em `domain/errors.py` (antecipados da T3, porque o fake os usa); `FakeTranscriber` em `tests/fakes.py`.
 - Refatoração: ordenação de imports pelo `ruff --fix`.
+
+## T2 — Fixar o PyAV e decodificar áudio (2026-12-15)
+
+- Teste: `tests/integration/test_faster_whisper_transcriber.py::test_decodifica_wav_gerado_por_codigo` (WAV de silêncio gerado por `wave`, helper em `tests/audio_fixtures.py`).
+- Vermelho: `TypeError: open() got an unexpected keyword argument 'metadata_errors'`, com o `av` 19.1.0.
+- Verde: `av>=16,<19` no `pyproject.toml` (`uv sync` instalou o 18.1.1) e `decodificar_audio` em `faster_whisper_transcriber.py`.
+- Apoio: override do mypy para `faster_whisper` (sem tipos publicados); o valor retornado é anotado no adaptador.

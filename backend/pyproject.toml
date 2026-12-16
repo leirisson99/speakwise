@@ -9,6 +9,8 @@ dependencies = [
   "python-multipart>=0.0.9",
   "pydantic-settings>=2.4",
   "faster-whisper>=1.0",
+  # faster-whisper 1.2.x chama av.open(metadata_errors=...), removido no PyAV 19.
+  "av>=16,<19",
   "jiwer>=3.0",
   "strands-agents[openai]>=1.0",
 ]
@@ -65,3 +67,8 @@ strict = true
 python_version = "3.12"
 mypy_path = "src"
 packages = ["speakwise"]
+
+[[tool.mypy.overrides]]
+# faster-whisper não publica tipos; o adaptador isola o uso e anota o que recebe.
+module = ["faster_whisper", "faster_whisper.*"]
+ignore_missing_imports = true

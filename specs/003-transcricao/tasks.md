@@ -6,7 +6,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
   - Testes: `tests/unit/application/test_fake_transcriber.py::test_devolve_as_palavras_configuradas`, `::test_lanca_o_erro_configurado`, `::test_transcricao_rejeita_duracao_negativa`.
   - Código: `application/ports/transcriber.py`, `tests/fakes.py`.
   - Commit: `feat: porta Transcriber e FakeTranscriber`
-- [ ] **T2 — Fixar o PyAV e decodificar áudio** (RF-03; pré-requisito)
+- [x] **T2 — Fixar o PyAV e decodificar áudio** (RF-03; pré-requisito)
   - Teste: `tests/integration/test_faster_whisper_transcriber.py::test_decodifica_wav_gerado_por_codigo`. Vermelho esperado: `TypeError ... metadata_errors` com o `av` 19.
   - Código: `pyproject.toml` (`av>=16,<19`), `uv.lock`; esqueleto do transcritor.
   - Commit: `fix: fixa o PyAV abaixo da 19 por incompatibilidade com o faster-whisper`
