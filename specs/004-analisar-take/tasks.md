@@ -6,7 +6,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T1 — `SecondSample`** (RF-01, CA-07 no domínio)
   - Testes: `test_second_sample.py::test_rejeita_proporcao_fora_de_0_a_1` (por campo), `::test_rejeita_segundo_negativo`, `::test_e_imutavel`.
   - Commit: `feat: value object SecondSample`
-- [ ] **T2 — `TakeLimits` e `PracticeSession`** (RF-02, RF-11)
+- [x] **T2 — `TakeLimits` e `PracticeSession`** (RF-02, RF-11)
   - Testes: `test_take_limits.py::test_padrao_e_300_segundos`, `::test_rejeita_limite_nao_positivo`; `test_practice_session.py::test_rejeita_duracao_negativa`, `::test_e_imutavel`.
   - Commit: `feat: PracticeSession e TakeLimits`
 
