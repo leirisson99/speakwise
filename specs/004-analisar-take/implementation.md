@@ -125,3 +125,12 @@ Diário de 2026-12-15.
 - Testes (`tests/e2e/test_sessions_flow.py`, SQLite e pasta de áudio reais em `tmp_path`, transcritor falso): POST e GET devolvem o mesmo corpo e o áudio fica gravado em disco; a sessão sobrevive a um novo app com o mesmo banco; falha de transcrição não deixa áudio nem sessão.
 - Vermelho: `TypeError: build_container() got an unexpected keyword argument 'transcriber'`. Verde: `build_container(settings, transcriber=None)` (para trocar só o Whisper nos testes de ponta a ponta, sem duplicar a composição).
 - Correção durante o ciclo: a frase de teste "me chamo assim né" contava dois vícios ("assim" também está na lista); o teste foi ajustado, o código não.
+
+## T21 — Fechamento
+
+- Resultado: 211 testes passando e 2 pulados (os de fala da 003, sem `fala_curta.webm`); `ruff check`, `ruff format --check` e `mypy --strict` limpos.
+- Cobertura: 100% do pacote (domain e application incluídos). Houve um `raise` inalcançável no serializador do mapper (`session_record_mapper.py`); foi simplificado.
+- Camadas por grep: `domain` só importa do próprio `domain`; `application` não importa `infrastructure` nem `api`; sem `print` nem `except Exception`. O teste `test_architecture.py` segue verde.
+- `CLAUDE.md`: árvore atualizada (`catalog/`, `clock.py`, `ids.py`, `audio_upload.py`, portas `Clock` e `IdGenerator`) e comando `pytest -m "not whisper"`. `.env.example` já tem `TEXTS_FILE`, `MAX_TAKE_SECONDS` e `MAX_AUDIO_MB`.
+- **Não verificado:** subir o `uvicorn` de verdade e enviar um áudio pelo Whisper real. A tentativa foi negada pelas permissões (o comando continha `rm -rf`) e não foi refeita por outro caminho. Os testes de ponta a ponta cobrem a API com SQLite e disco reais, e a 003 cobre o Whisper real em silêncio; falta a junção com fala real.
+- Não executado: o subagente `architecture-reviewer`.

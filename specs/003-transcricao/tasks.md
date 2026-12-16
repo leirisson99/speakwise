@@ -33,5 +33,5 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
   - Testes (`@pytest.mark.whisper`, modelo `base`): `::test_silencio_gerado_por_codigo_lanca_no_speech_detected`, `::test_fala_curta_devolve_palavras_com_tempos_validos`, `::test_fala_curta_contem_a_frase_esperada`.
   - Spike: comparar `vad_filter` ligado e desligado; registrar a decisão em `implementation.md`.
   - Commit: `test: transcrição com Whisper real`
-- [ ] **T10 — Fechamento**
+- [ ] **T10 — Fechamento** — _aguarda a fixture de fala (T9)_
   - `pytest` (com e sem `-m "not whisper"`), `ruff`, `mypy`, cobertura, checagem de camadas, `CLAUDE.md` (marcador `whisper`), portão 3 em `approval.md`.

@@ -11,9 +11,9 @@
 - Observações: resposta do usuário: "aprovo os planos 003 e 004, pode começar". Na 004, inclui o adendo de limites (RF-11 a RF-13).
 
 ## 3. Entrega
-- Status: pendente
+- Status: pendente — **bloqueada pela fixture de fala**
 - Data:
-- Testes: X passando, 0 falhando
-- Cobertura domain/application: X%
-- Definição de pronto: [ ] critérios cobertos [ ] lint/types ok [ ] docs atualizados
-- Observações:
+- Testes: 211 passando, 2 pulados (CA-02: faltam `fala_curta.webm` e `fala_curta.txt`), 0 falhando
+- Cobertura domain/application: 100%
+- Definição de pronto: [ ] critérios cobertos (CA-02 pulado) [x] lint/types ok [x] docs atualizados
+- Observações: T9 parcial e T10 aguardam a gravação do usuário; decisão do `vad_filter` pendente.

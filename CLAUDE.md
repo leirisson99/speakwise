@@ -121,7 +121,7 @@ backend/
       value_objects/   # Word, SpeechMetrics, BodyMetrics, SecondSample, Moment
       services/        # SpeechAnalyzer, ReferenceComparator, BodySummarizer, MomentDetector
     application/
-      ports/           # Transcriber, FeedbackGenerator, SessionRepository, AudioStorage, TextCatalog
+      ports/           # Transcriber, FeedbackGenerator, SessionRepository, AudioStorage, TextCatalog, Clock, IdGenerator
       use_cases/       # AnalyzeTake, ListSessions, GetSession, ListPracticeTexts
       dto/             # entradas e saídas dos casos de uso
     infrastructure/
@@ -129,11 +129,14 @@ backend/
       llm/             # StrandsFeedbackGenerator + build_llm_model (OpenRouter)
       persistence/     # SqliteSessionRepository
       storage/         # LocalAudioStorage
+      catalog/         # JsonTextCatalog (backend/textos/textos.json)
+      clock.py, ids.py # SystemClock, UuidIdGenerator
       config.py        # Settings (pydantic-settings, lê o .env)
     api/
       routes/          # rotas FastAPI finas: validam, chamam o caso de uso, devolvem o schema
       schemas/         # modelos Pydantic de request e response
-      dependencies.py  # composição: monta casos de uso com as implementações concretas
+      dependencies.py  # composição: Container e build_container, montado na 1ª requisição
+      audio_upload.py  # recebe o multipart e valida: só áudio, com teto de tamanho
   tests/
     unit/              # domain + application, com fakes
     integration/       # infraestrutura real (SQLite em arquivo temporário, whisper com áudio curto)
@@ -180,6 +183,7 @@ uv sync --python 3.12 --extra dev
 source .venv/bin/activate
 pytest                       # todos os testes
 pytest tests/unit -q         # ciclo rápido de TDD
+pytest -m "not whisper"      # sem carregar o modelo real do Whisper
 pytest --cov=src/speakwise --cov-report=term-missing
 ruff check . && ruff format --check .
 mypy src

@@ -11,9 +11,9 @@
 - Observações: resposta do usuário: "aprovo os planos 003 e 004, pode começar". Na 004, inclui o adendo de limites (RF-11 a RF-13).
 
 ## 3. Entrega
-- Status: pendente
+- Status: pendente (aguardando a sua revisão)
 - Data:
-- Testes: X passando, 0 falhando
-- Cobertura domain/application: X%
-- Definição de pronto: [ ] critérios cobertos [ ] lint/types ok [ ] docs atualizados
-- Observações:
+- Testes: 211 passando, 2 pulados (fala da 003), 0 falhando
+- Cobertura domain/application: 100%
+- Definição de pronto: [x] critérios cobertos (CA-01 a CA-12) [x] lint/types ok [x] docs atualizados
+- Observações: servidor real com Whisper e fala não verificado (ver `implementation.md`); subagente `architecture-reviewer` não rodado.

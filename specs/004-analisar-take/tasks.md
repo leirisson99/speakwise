@@ -71,5 +71,5 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
   - Commit: `test: fluxo completo de análise de take`
 
 **Fechamento**
-- [ ] **T21 — Fechamento**
+- [x] **T21 — Fechamento**
   - `pytest`, `ruff`, `mypy`, cobertura (domain e application ≥ 90%), `CLAUDE.md` (árvore: `catalog/`, `clock.py`, `ids.py`, `audio_upload.py`, portas `Clock` e `IdGenerator`), `.env.example` (`TEXTS_FILE`, `MAX_AUDIO_MB`, `MAX_TAKE_SECONDS`), checagem de camadas, portão 3.

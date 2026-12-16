@@ -21,13 +21,13 @@ from speakwise.domain.value_objects.speech_metrics import (
 from speakwise.domain.value_objects.word import Word
 
 
-def _json(dados: Any) -> str:
-    def como_json(objeto: object) -> Any:
-        if isinstance(objeto, Enum):
-            return objeto.value
-        raise TypeError(f"Tipo sem serialização: {type(objeto).__name__}")
+def _valor_do_enum(objeto: Enum) -> Any:
+    return objeto.value
 
-    return json.dumps(dados, default=como_json)
+
+def _json(dados: Any) -> str:
+    # O único tipo não nativo do JSON nas métricas é o enum FaixaRitmo.
+    return json.dumps(dados, default=_valor_do_enum)
 
 
 class SessionRecordMapper:
