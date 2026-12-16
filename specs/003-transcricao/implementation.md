@@ -34,3 +34,8 @@ Sem trabalho iniciado.
 - Testes: prompt contém os vícios configurados, pede `language="pt"` e `word_timestamps=True`, `montar_prompt` determinístico e vazio sem vícios.
 - Vermelho: `ImportError: cannot import name 'montar_prompt'`.
 - Verde: `montar_prompt` (vícios ordenados; comentário explica por que o prompt existe) e o transcritor o repassa ao modelo.
+
+## T6 — Áudio sem fala (2026-12-15)
+
+- Testes: sem segmentos, segmento sem palavras e palavra só de espaço lançam `NoSpeechDetected` (modelo falso).
+- Vermelho: 3 falhas (o transcritor devolvia uma transcrição vazia). Verde: `NoSpeechDetected` quando não há palavras.

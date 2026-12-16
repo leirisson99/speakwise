@@ -20,7 +20,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
 - [x] **T5 — Prompt com os vícios e parâmetros** (RF-03, RF-04, CA-06)
   - Testes: `::test_initial_prompt_contem_os_vicios_configurados`, `::test_pede_portugues_e_timestamps_por_palavra`, `::test_montar_prompt_e_deterministico`.
   - Commit: `feat: initial_prompt do Whisper com os vícios de linguagem`
-- [ ] **T6 — Áudio sem fala** (RF-06, CA-03 com modelo falso)
+- [x] **T6 — Áudio sem fala** (RF-06, CA-03 com modelo falso)
   - Teste: `::test_resultado_sem_palavras_lanca_no_speech_detected`.
   - Commit: `feat: transcritor lança NoSpeechDetected sem palavras`
 - [ ] **T7 — Modelo carregado uma vez** (RF-05, CA-05)

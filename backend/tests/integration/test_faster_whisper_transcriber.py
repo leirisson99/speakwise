@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 
 from speakwise.application.ports.transcriber import Transcricao
-from speakwise.domain.errors import InvalidAudio
+from speakwise.domain.errors import InvalidAudio, NoSpeechDetected
 from speakwise.domain.value_objects.word import Word
 from speakwise.infrastructure.transcription.faster_whisper_transcriber import (
     FasterWhisperTranscriber,
@@ -132,3 +132,14 @@ def test_montar_prompt_e_deterministico() -> None:
 
 def test_montar_prompt_sem_vicios_nao_tem_lista() -> None:
     assert montar_prompt(frozenset()) == ""
+
+
+@pytest.mark.parametrize(
+    "segmentos",
+    [[], [FakeWhisperSegment(words=None)], [segmento(FakeWhisperWord(" ", 0.0, 0.1, 0.9))]],
+)
+def test_resultado_sem_palavras_lanca_no_speech_detected(
+    tmp_path: Path, segmentos: list[FakeWhisperSegment]
+) -> None:
+    with pytest.raises(NoSpeechDetected):
+        transcrever(transcritor_com(segmentos), tmp_path)

@@ -8,7 +8,7 @@ from faster_whisper import decode_audio
 from numpy.typing import NDArray
 
 from speakwise.application.ports.transcriber import Transcricao
-from speakwise.domain.errors import InvalidAudio
+from speakwise.domain.errors import InvalidAudio, NoSpeechDetected
 from speakwise.domain.value_objects.word import Word
 
 TAXA_AMOSTRAGEM_HZ = 16_000
@@ -63,10 +63,10 @@ class FasterWhisperTranscriber:
             initial_prompt=montar_prompt(self._vicios),
             vad_filter=True,
         )
-        return Transcricao(
-            palavras=tuple(self._palavras(segmentos)),
-            duracao_s=len(audio) / TAXA_AMOSTRAGEM_HZ,
-        )
+        palavras = tuple(self._palavras(segmentos))
+        if not palavras:
+            raise NoSpeechDetected("Não foi possível ouvir fala no áudio.")
+        return Transcricao(palavras=palavras, duracao_s=len(audio) / TAXA_AMOSTRAGEM_HZ)
 
     @staticmethod
     def _palavras(segmentos: Iterable[_SegmentoDoModelo]) -> Iterable[Word]:
