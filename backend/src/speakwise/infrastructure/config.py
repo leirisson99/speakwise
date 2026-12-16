@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///data/speakwise.db"
     audio_storage_dir: Path = Path("data/audio")
     frontend_origin: str = "http://localhost:3000"
+    texts_file: Path = Path("textos/textos.json")
+    max_take_seconds: float = 300.0
 
     @property
     def sqlite_path(self) -> Path:

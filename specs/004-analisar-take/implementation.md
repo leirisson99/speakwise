@@ -75,3 +75,11 @@ Diário de 2026-12-15.
 
 - Testes (`tests/integration/test_system_adapters.py`): o relógio devolve hora UTC com fuso e próxima de agora; 100 ids são únicos e todos UUID versão 4.
 - Vermelho: `ModuleNotFoundError: speakwise.infrastructure.clock`. Verde: `SystemClock` e `UuidIdGenerator`.
+
+## T13 — Contêiner e `GET /textos` (RF-08, CA-10)
+
+- Testes (`tests/e2e/test_texts_api.py`): a rota lista os textos do catálogo; `/health` não cria banco nem pastas; o contêiner real (SQLite e áudio em `tmp_path`, `textos.json` versionado) serve os 3 textos. Dublês agrupados em `Dobles` no `tests/e2e/conftest.py`.
+- Vermelho: `ModuleNotFoundError: speakwise.api.dependencies` (o `conftest` não carregava).
+- Verde: `api/dependencies.py` (`Container`, `build_container`, `get_container` com montagem preguiçosa e trava), `api/schemas/texts.py`, `api/routes/texts.py`, `create_app(settings, container=None)`.
+- `Settings` ganhou `texts_file` e `max_take_seconds`; `.env.example` atualizado junto (o teste que compara os padrões com o exemplo continua verde). `max_audio_mb` entra na T17.
+- `FakeTranscriber` passou a expor `transcricao` e `erro` como atributos públicos, para os testes de API trocarem o comportamento.
