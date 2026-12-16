@@ -11,7 +11,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
   - Commit: `feat: PracticeSession e TakeLimits`
 
 **Aplicação**
-- [ ] **T3 — `AnalyzeTake` com referência** (RF-03, CA-01)
+- [x] **T3 — `AnalyzeTake` com referência** (RF-03, CA-01)
   - Teste: `test_analyze_take.py::test_sessao_salva_tem_metricas_de_fala_e_clareza`. Cria portas, DTO, fakes e o erro `PracticeTextNotFound`.
   - Commit: `feat: caso de uso AnalyzeTake`
 - [ ] **T4 — Sem texto de referência** (CA-02)

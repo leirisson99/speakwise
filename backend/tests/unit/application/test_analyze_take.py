@@ -1,0 +1,87 @@
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from speakwise.application.dto.analyze_take import AnalyzeTakeInput
+from speakwise.application.ports.transcriber import Transcricao
+from speakwise.application.use_cases.analyze_take import (
+    AnalyzeTake,
+    AnalyzeTakePorts,
+    AnalyzeTakeRules,
+)
+from speakwise.domain.entities.practice_text import PracticeText
+from speakwise.domain.errors import SpeakwiseError
+from speakwise.domain.services.reference_comparator import ReferenceComparator
+from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
+from speakwise.domain.value_objects.take_limits import TakeLimits
+from tests.builders import palavras_em_sequencia
+from tests.fakes import (
+    FakeTranscriber,
+    FixedClock,
+    InMemoryAudioStorage,
+    InMemorySessionRepository,
+    InMemoryTextCatalog,
+    SequentialIdGenerator,
+)
+
+CAFE = PracticeText(id="cafe", titulo="Café", conteudo="Eu gosto de café.")
+
+
+@dataclass
+class Cenario:
+    caso_de_uso: AnalyzeTake
+    transcritor: FakeTranscriber
+    armazenamento: InMemoryAudioStorage = field(default_factory=InMemoryAudioStorage)
+    sessoes: InMemorySessionRepository = field(default_factory=InMemorySessionRepository)
+
+
+def montar(
+    frase: str = "eu gosto de café",
+    *,
+    duracao_s: float = 2.0,
+    erro: SpeakwiseError | None = None,
+    limites: TakeLimits | None = None,
+) -> Cenario:
+    transcricao = Transcricao(tuple(palavras_em_sequencia(frase.split())), duracao_s)
+    transcritor = FakeTranscriber(transcricao, erro)
+    armazenamento = InMemoryAudioStorage()
+    sessoes = InMemorySessionRepository()
+    portas = AnalyzeTakePorts(
+        transcriber=transcritor,
+        audio_storage=armazenamento,
+        sessions=sessoes,
+        texts=InMemoryTextCatalog([CAFE]),
+        clock=FixedClock(),
+        ids=SequentialIdGenerator(),
+    )
+    regras = AnalyzeTakeRules(
+        speech_analyzer=SpeechAnalyzer(),
+        reference_comparator=ReferenceComparator(),
+        limits=limites or TakeLimits(),
+    )
+    return Cenario(AnalyzeTake(portas, regras), transcritor, armazenamento, sessoes)
+
+
+def entrada(texto_id: str | None = None) -> AnalyzeTakeInput:
+    return AnalyzeTakeInput(audio=b"audio", extensao_audio=".webm", texto_id=texto_id)
+
+
+def test_sessao_salva_tem_metricas_de_fala_e_clareza() -> None:
+    cenario = montar()
+
+    sessao = cenario.caso_de_uso.executar(entrada(texto_id="cafe"))
+
+    assert sessao.id == "sessao-1"
+    assert sessao.texto_id == "cafe"
+    assert sessao.duracao_s == 2.0
+    assert sessao.metricas_fala.ritmo_ppm > 0
+    assert sessao.comparacao is not None
+    assert sessao.comparacao.clareza == 1
+    assert cenario.sessoes.buscar("sessao-1") == sessao
+
+
+def test_transcreve_o_arquivo_que_o_armazenamento_guardou() -> None:
+    cenario = montar()
+
+    sessao = cenario.caso_de_uso.executar(entrada())
+
+    assert cenario.transcritor.caminhos_recebidos == [Path(sessao.caminho_audio)]

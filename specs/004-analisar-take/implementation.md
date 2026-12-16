@@ -1,7 +1,6 @@
 # Implementação — 004-analisar-take
 
-
-# Implementação — diário (2026-12-15)
+Diário de 2026-12-15.
 
 ## T1 — `SecondSample` (CA-07 no domínio)
 
@@ -14,3 +13,11 @@
 - Vermelho: `ModuleNotFoundError` nos dois módulos. Verde: `TakeLimits` e `PracticeSession`.
 - Apoio: `amostra(...)` e `sessao(...)` em `tests/builders.py`.
 - Extra além do plano: `PracticeSession` rejeita `criada_em` sem fuso horário, para a serialização ISO ser sempre inequívoca.
+
+## T3 — `AnalyzeTake` com referência
+
+- Testes: `tests/unit/application/test_analyze_take.py` (sessão salva com métricas de fala e clareza; transcreve o arquivo que o armazenamento guardou).
+- Vermelho: `ModuleNotFoundError: speakwise.application.dto.analyze_take`.
+- Verde: portas `AudioStorage`, `SessionRepository`, `TextCatalog`, `Clock`, `IdGenerator`; DTO `AnalyzeTakeInput`; `AnalyzeTakePorts`, `AnalyzeTakeRules` e `AnalyzeTake`; erro `PracticeTextNotFound` (antecipado, mas ainda não lançado). Fakes em `tests/fakes.py`: `InMemorySessionRepository`, `InMemoryAudioStorage`, `InMemoryTextCatalog`, `FixedClock`, `SequentialIdGenerator`.
+- Deixado de propósito para as próximas tarefas: texto inexistente ainda não dá erro (T5), falha de transcrição ainda não remove o áudio (T6) e o limite de duração ainda não existe (T7).
+- Correção durante o ciclo: o teste usava um atributo inventado (`caminho_audio_como_path`); trocado por `Path(sessao.caminho_audio)` antes de implementar.

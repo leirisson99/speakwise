@@ -1,0 +1,58 @@
+from dataclasses import dataclass
+
+from speakwise.application.dto.analyze_take import AnalyzeTakeInput
+from speakwise.application.ports.audio_storage import AudioStorage
+from speakwise.application.ports.clock import Clock
+from speakwise.application.ports.id_generator import IdGenerator
+from speakwise.application.ports.session_repository import SessionRepository
+from speakwise.application.ports.text_catalog import TextCatalog
+from speakwise.application.ports.transcriber import Transcriber
+from speakwise.domain.entities.practice_session import PracticeSession
+from speakwise.domain.services.reference_comparator import ReferenceComparator
+from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
+from speakwise.domain.value_objects.take_limits import TakeLimits
+
+
+@dataclass(frozen=True)
+class AnalyzeTakePorts:
+    transcriber: Transcriber
+    audio_storage: AudioStorage
+    sessions: SessionRepository
+    texts: TextCatalog
+    clock: Clock
+    ids: IdGenerator
+
+
+@dataclass(frozen=True)
+class AnalyzeTakeRules:
+    speech_analyzer: SpeechAnalyzer
+    reference_comparator: ReferenceComparator
+    limits: TakeLimits
+
+
+class AnalyzeTake:
+    def __init__(self, ports: AnalyzeTakePorts, rules: AnalyzeTakeRules) -> None:
+        self._ports = ports
+        self._rules = rules
+
+    def executar(self, entrada: AnalyzeTakeInput) -> PracticeSession:
+        texto = self._ports.texts.buscar(entrada.texto_id) if entrada.texto_id else None
+        caminho = self._ports.audio_storage.salvar(entrada.audio, entrada.extensao_audio)
+        transcricao = self._ports.transcriber.transcrever(caminho)
+        comparacao = (
+            self._rules.reference_comparator.comparar(texto.conteudo, transcricao.palavras)
+            if texto
+            else None
+        )
+        sessao = PracticeSession(
+            id=self._ports.ids.novo_id(),
+            criada_em=self._ports.clock.agora(),
+            texto_id=entrada.texto_id,
+            duracao_s=transcricao.duracao_s,
+            metricas_fala=self._rules.speech_analyzer.analisar(transcricao.palavras),
+            comparacao=comparacao,
+            amostras_corporais=entrada.amostras_corporais,
+            caminho_audio=str(caminho),
+        )
+        self._ports.sessions.salvar(sessao)
+        return sessao

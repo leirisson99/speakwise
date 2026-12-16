@@ -16,3 +16,7 @@ class NoSpeechDetected(SpeakwiseError):
 
 class InvalidAudio(SpeakwiseError):
     """O arquivo enviado não é um áudio legível."""
+
+
+class PracticeTextNotFound(SpeakwiseError):
+    """O texto de treino pedido não existe no catálogo."""
