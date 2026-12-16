@@ -8,6 +8,8 @@ from speakwise.application.ports.session_repository import SessionRepository
 from speakwise.application.ports.text_catalog import TextCatalog
 from speakwise.application.ports.transcriber import Transcriber
 from speakwise.domain.entities.practice_session import PracticeSession
+from speakwise.domain.entities.practice_text import PracticeText
+from speakwise.domain.errors import PracticeTextNotFound
 from speakwise.domain.services.reference_comparator import ReferenceComparator
 from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
 from speakwise.domain.value_objects.take_limits import TakeLimits
@@ -36,7 +38,7 @@ class AnalyzeTake:
         self._rules = rules
 
     def executar(self, entrada: AnalyzeTakeInput) -> PracticeSession:
-        texto = self._ports.texts.buscar(entrada.texto_id) if entrada.texto_id else None
+        texto = self._texto_de_referencia(entrada.texto_id)
         caminho = self._ports.audio_storage.salvar(entrada.audio, entrada.extensao_audio)
         transcricao = self._ports.transcriber.transcrever(caminho)
         comparacao = (
@@ -56,3 +58,11 @@ class AnalyzeTake:
         )
         self._ports.sessions.salvar(sessao)
         return sessao
+
+    def _texto_de_referencia(self, texto_id: str | None) -> PracticeText | None:
+        if texto_id is None:
+            return None
+        texto = self._ports.texts.buscar(texto_id)
+        if texto is None:
+            raise PracticeTextNotFound("O texto de treino escolhido não existe.")
+        return texto

@@ -1,5 +1,8 @@
+import contextlib
 from dataclasses import dataclass, field
 from pathlib import Path
+
+import pytest
 
 from speakwise.application.dto.analyze_take import AnalyzeTakeInput
 from speakwise.application.ports.transcriber import Transcricao
@@ -9,7 +12,7 @@ from speakwise.application.use_cases.analyze_take import (
     AnalyzeTakeRules,
 )
 from speakwise.domain.entities.practice_text import PracticeText
-from speakwise.domain.errors import SpeakwiseError
+from speakwise.domain.errors import PracticeTextNotFound, SpeakwiseError
 from speakwise.domain.services.reference_comparator import ReferenceComparator
 from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
 from speakwise.domain.value_objects.take_limits import TakeLimits
@@ -94,3 +97,22 @@ def test_sem_texto_a_sessao_nao_tem_comparacao() -> None:
 
     assert sessao.texto_id is None
     assert sessao.comparacao is None
+
+
+def test_texto_inexistente_lanca_erro() -> None:
+    cenario = montar()
+
+    with pytest.raises(PracticeTextNotFound):
+        cenario.caso_de_uso.executar(entrada(texto_id="nao-existe"))
+
+
+def test_texto_inexistente_nao_salva_audio_nem_sessao() -> None:
+    cenario = montar()
+
+    with contextlib.suppress(PracticeTextNotFound):
+        cenario.caso_de_uso.executar(entrada(texto_id="nao-existe"))
+
+    assert cenario.armazenamento.arquivos == {}
+    assert cenario.armazenamento.removidos == []
+    assert cenario.sessoes.sessoes == {}
+    assert cenario.transcritor.caminhos_recebidos == []

@@ -26,3 +26,9 @@ Diário de 2026-12-15.
 
 - Teste: `test_sem_texto_a_sessao_nao_tem_comparacao`.
 - **Sem vermelho:** passou de primeira, porque a T3 já tratava `texto_id` ausente. Teste de caracterização que trava o CA-02.
+
+## T5 — Texto inexistente
+
+- Testes: `test_texto_inexistente_lanca_erro` e `test_texto_inexistente_nao_salva_audio_nem_sessao` (nenhum arquivo salvo ou removido, nenhuma sessão, transcritor não chamado).
+- Vermelho: 2 falhas (o caso de uso seguia sem texto, salvava o áudio e a sessão).
+- Verde: `_texto_de_referencia` lança `PracticeTextNotFound` antes de qualquer efeito.
