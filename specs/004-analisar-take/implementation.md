@@ -83,3 +83,9 @@ Diário de 2026-12-15.
 - Verde: `api/dependencies.py` (`Container`, `build_container`, `get_container` com montagem preguiçosa e trava), `api/schemas/texts.py`, `api/routes/texts.py`, `create_app(settings, container=None)`.
 - `Settings` ganhou `texts_file` e `max_take_seconds`; `.env.example` atualizado junto (o teste que compara os padrões com o exemplo continua verde). `max_audio_mb` entra na T17.
 - `FakeTranscriber` passou a expor `transcricao` e `erro` como atributos públicos, para os testes de API trocarem o comportamento.
+
+## T14 — `POST /sessions` (RF-08, CA-06)
+
+- Testes (`tests/e2e/test_sessions_api.py`): envio válido devolve 201 com id, texto, duração, ritmo, vícios, clareza e WER; sem texto a comparação vem nula; o áudio chega ao armazenamento com a extensão `.webm`.
+- Vermelho: 3 falhas (a rota não existia). Verde: `api/schemas/sessions.py` (`SessionResponse` e sub-schemas, `para_resposta`), `api/audio_upload.py` (`extensao_do_tipo`), `api/routes/sessions.py` (função síncrona, comentário explica o porquê).
+- Ainda não feito de propósito: corpo corporal (T15), validação de tipo (T16), tamanho (T17), mapeamento de erros (T19).

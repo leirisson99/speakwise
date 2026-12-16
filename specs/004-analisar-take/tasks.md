@@ -48,7 +48,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T13 — Contêiner e `GET /textos`** (RF-08, CA-10)
   - Testes: `test_texts_api.py::test_lista_os_textos_do_catalogo`, `::test_health_nao_cria_o_conteiner_real`. Inclui `Container`, `build_container`, `create_app(settings, container=None)`, `Settings.texts_file`.
   - Commit: `feat: GET /textos e contêiner de dependências`
-- [ ] **T14 — `POST /sessions`** (RF-08, CA-06)
+- [x] **T14 — `POST /sessions`** (RF-08, CA-06)
   - Teste: `test_sessions_api.py::test_envio_valido_devolve_201_com_metricas`.
   - Commit: `feat: POST /sessions`
 - [ ] **T15 — Amostras corporais** (CA-07)

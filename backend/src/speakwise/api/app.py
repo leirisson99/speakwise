@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from speakwise.api.dependencies import Container
 from speakwise.api.error_handlers import tratar_erro_de_dominio
-from speakwise.api.routes import health, texts
+from speakwise.api.routes import health, sessions, texts
 from speakwise.domain.errors import SpeakwiseError
 from speakwise.infrastructure.config import Settings
 
@@ -21,4 +21,5 @@ def create_app(settings: Settings, container: Container | None = None) -> FastAP
     app.add_exception_handler(SpeakwiseError, tratar_erro_de_dominio)
     app.include_router(health.router)
     app.include_router(texts.router)
+    app.include_router(sessions.router)
     return app
