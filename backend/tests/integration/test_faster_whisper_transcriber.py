@@ -2,9 +2,15 @@ from pathlib import Path
 
 import pytest
 
+from speakwise.application.ports.transcriber import Transcricao
 from speakwise.domain.errors import InvalidAudio
-from speakwise.infrastructure.transcription.faster_whisper_transcriber import decodificar_audio
+from speakwise.domain.value_objects.word import Word
+from speakwise.infrastructure.transcription.faster_whisper_transcriber import (
+    FasterWhisperTranscriber,
+    decodificar_audio,
+)
 from tests.audio_fixtures import TAXA_HZ, escrever_wav_de_silencio
+from tests.fakes import FakeSpeechModel, FakeWhisperSegment, FakeWhisperWord
 
 
 def test_decodifica_wav_gerado_por_codigo(tmp_path: Path) -> None:
@@ -22,3 +28,73 @@ def test_arquivo_que_nao_e_audio_lanca_invalid_audio(tmp_path: Path, conteudo: b
 
     with pytest.raises(InvalidAudio):
         decodificar_audio(arquivo)
+
+
+def transcritor_com(
+    segmentos: list[FakeWhisperSegment], vicios: frozenset[str] = frozenset()
+) -> FasterWhisperTranscriber:
+    return FasterWhisperTranscriber(lambda: FakeSpeechModel(segmentos), vicios)
+
+
+def segmento(*palavras: FakeWhisperWord) -> FakeWhisperSegment:
+    return FakeWhisperSegment(words=palavras)
+
+
+def transcrever(
+    transcritor: FasterWhisperTranscriber, tmp_path: Path, segundos: float = 2.0
+) -> Transcricao:
+    wav = escrever_wav_de_silencio(tmp_path / "audio.wav", segundos=segundos)
+    return transcritor.transcrever(wav)
+
+
+def test_traduz_palavras_com_tempo_e_confianca(tmp_path: Path) -> None:
+    transcritor = transcritor_com(
+        [
+            segmento(
+                FakeWhisperWord(" Olá", 0.0, 0.4, 0.95), FakeWhisperWord(" mundo", 0.5, 0.9, 0.8)
+            )
+        ]
+    )
+
+    resultado = transcrever(transcritor, tmp_path)
+
+    assert resultado.palavras == (
+        Word("Olá", 0.0, 0.4, 0.95),
+        Word("mundo", 0.5, 0.9, 0.8),
+    )
+
+
+def test_remove_espaco_inicial_e_descarta_palavras_vazias(tmp_path: Path) -> None:
+    transcritor = transcritor_com(
+        [segmento(FakeWhisperWord(" ", 0.0, 0.1, 0.9), FakeWhisperWord(" bom ", 0.2, 0.5, 0.9))]
+    )
+
+    resultado = transcrever(transcritor, tmp_path)
+
+    assert [p.texto for p in resultado.palavras] == ["bom"]
+
+
+def test_limita_a_confianca_ao_intervalo_0_a_1(tmp_path: Path) -> None:
+    transcritor = transcritor_com([segmento(FakeWhisperWord(" ok", 0.0, 0.2, 1.0000001))])
+
+    resultado = transcrever(transcritor, tmp_path)
+
+    assert resultado.palavras[0].confianca == 1.0
+
+
+def test_segmento_sem_palavras_e_ignorado(tmp_path: Path) -> None:
+    transcritor = transcritor_com(
+        [FakeWhisperSegment(words=None), segmento(FakeWhisperWord(" oi", 0.0, 0.2, 0.9))]
+    )
+
+    resultado = transcrever(transcritor, tmp_path)
+
+    assert [p.texto for p in resultado.palavras] == ["oi"]
+
+
+def test_duracao_vem_do_audio_decodificado(tmp_path: Path) -> None:
+    transcritor = transcritor_com([segmento(FakeWhisperWord(" oi", 0.0, 0.2, 0.9))])
+
+    resultado = transcrever(transcritor, tmp_path, segundos=2.0)
+
+    assert resultado.duracao_s == pytest.approx(2.0, abs=0.05)

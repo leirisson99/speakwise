@@ -21,3 +21,10 @@ Sem trabalho iniciado.
 - Testes: `test_arquivo_que_nao_e_audio_lanca_invalid_audio` (texto e arquivo vazio).
 - Vermelho: `av.error.InvalidDataError` vazando do PyAV.
 - Verde: `decodificar_audio` captura `av.error.FFmpegError` (exceção específica, não `Exception`) e lança `InvalidAudio`. `NoSpeechDetected` e `InvalidAudio` já existiam desde a T1.
+
+## T4 — Tradução dos segmentos em `Word` (2026-12-15)
+
+- Testes: palavras com tempo e confiança, remoção do espaço inicial e descarte de palavras vazias, confiança limitada a 0..1, segmento sem palavras ignorado, duração vinda do áudio decodificado. Doubles: `FakeSpeechModel`, `FakeWhisperSegment`, `FakeWhisperWord` em `tests/fakes.py`.
+- Vermelho: `ImportError: cannot import name 'FasterWhisperTranscriber'`.
+- Verde: `FasterWhisperTranscriber(model_loader, vicios)` com `SpeechModel` (`Protocol` mínimo). O `initial_prompt` entrou provisório (`""`) e a T5 o preenche.
+- Extra além do plano: teste do segmento sem palavras (`words=None`).

@@ -1,11 +1,36 @@
+from collections.abc import Callable, Collection, Iterable, Sequence
 from pathlib import Path
+from typing import Any, Protocol
 
 import numpy as np
 from av.error import FFmpegError
 from faster_whisper import decode_audio
 from numpy.typing import NDArray
 
+from speakwise.application.ports.transcriber import Transcricao
 from speakwise.domain.errors import InvalidAudio
+from speakwise.domain.value_objects.word import Word
+
+TAXA_AMOSTRAGEM_HZ = 16_000
+
+
+class _PalavraDoModelo(Protocol):
+    word: str
+    start: float
+    end: float
+    probability: float
+
+
+class _SegmentoDoModelo(Protocol):
+    words: Sequence[_PalavraDoModelo] | None
+
+
+class SpeechModel(Protocol):
+    """O pedaço de `WhisperModel` que usamos; permite trocar por um modelo falso nos testes."""
+
+    def transcribe(
+        self, audio: NDArray[np.float32], **opcoes: Any
+    ) -> tuple[Iterable[_SegmentoDoModelo], Any]: ...
 
 
 def decodificar_audio(caminho: Path) -> NDArray[np.float32]:
@@ -14,3 +39,32 @@ def decodificar_audio(caminho: Path) -> NDArray[np.float32]:
     except FFmpegError as erro:
         raise InvalidAudio("O arquivo enviado não é um áudio legível.") from erro
     return audio
+
+
+class FasterWhisperTranscriber:
+    def __init__(self, model_loader: Callable[[], SpeechModel], vicios: Collection[str]) -> None:
+        self._model_loader = model_loader
+        self._vicios = vicios
+
+    def transcrever(self, caminho_audio: Path) -> Transcricao:
+        audio = decodificar_audio(caminho_audio)
+        segmentos, _ = self._model_loader().transcribe(
+            audio,
+            language="pt",
+            word_timestamps=True,
+            initial_prompt="",
+            vad_filter=True,
+        )
+        return Transcricao(
+            palavras=tuple(self._palavras(segmentos)),
+            duracao_s=len(audio) / TAXA_AMOSTRAGEM_HZ,
+        )
+
+    @staticmethod
+    def _palavras(segmentos: Iterable[_SegmentoDoModelo]) -> Iterable[Word]:
+        for segmento in segmentos:
+            for palavra in segmento.words or ():
+                texto = palavra.word.strip()
+                if texto:
+                    confianca = min(1.0, max(0.0, palavra.probability))
+                    yield Word(texto, palavra.start, palavra.end, confianca)
