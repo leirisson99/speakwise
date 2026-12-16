@@ -34,7 +34,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T9 — Repositório SQLite** (RF-05, CA-05)
   - Testes: `test_sqlite_session_repository.py::test_ida_e_volta_com_comparacao_e_corpo`, `::test_ida_e_volta_sem_comparacao_nem_corpo`, `::test_buscar_inexistente_devolve_none`, `::test_cria_a_tabela_ao_construir`. Inclui `Settings.sqlite_path`.
   - Commit: `feat: SqliteSessionRepository`
-- [ ] **T10 — Armazenamento de áudio** (RF-06)
+- [x] **T10 — Armazenamento de áudio** (RF-06)
   - Testes: `test_local_audio_storage.py::test_grava_com_nome_gerado_pelo_sistema`, `::test_sanitiza_a_extensao`, `::test_remover_apaga_o_arquivo`, `::test_remover_ignora_caminho_fora_da_pasta`.
   - Commit: `feat: LocalAudioStorage`
 - [ ] **T11 — Catálogo de textos** (RF-07, CA-10)

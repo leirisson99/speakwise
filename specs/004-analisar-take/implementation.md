@@ -58,3 +58,9 @@ Diário de 2026-12-15.
 - Verde: `SqliteSessionRepository` (`sqlite3` da biblioteca padrão, uma conexão por operação, tabela `sessions` com índice em `criada_em`), `SessionRecordMapper` (colunas simples e JSON para métricas) e `Settings.sqlite_path`.
 - Refatoração: `_json` do mapper simplificado (recebe o dicionário pronto), com os testes verdes.
 - Correção durante o ciclo: o teste retornava `object` com `type: ignore`; passou a retornar `PracticeSession`.
+
+## T10 — Armazenamento de áudio (RF-06)
+
+- Testes (`tests/integration/test_local_audio_storage.py`): nome gerado e distinto a cada gravação, extensão sanitizada (`.WEBM` vira `.webm`; `../../etc/passwd`, `webm`, `.` e vazio viram `.bin`), cria a pasta, remover apaga, remover inexistente não falha, remover fora da pasta é ignorado.
+- Vermelho: `ModuleNotFoundError: ...local_audio_storage`. Verde: `LocalAudioStorage` com `uuid4().hex` e validação da extensão por regex.
+- Extras além do plano: pasta criada se não existir e remoção de arquivo inexistente.
