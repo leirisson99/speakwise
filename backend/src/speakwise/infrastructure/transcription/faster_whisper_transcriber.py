@@ -5,12 +5,14 @@ from typing import Any, Protocol
 
 import numpy as np
 from av.error import FFmpegError
-from faster_whisper import decode_audio
+from faster_whisper import WhisperModel, decode_audio
 from numpy.typing import NDArray
 
 from speakwise.application.ports.transcriber import Transcricao
 from speakwise.domain.errors import InvalidAudio, NoSpeechDetected
+from speakwise.domain.value_objects.speech_config import SpeechConfig
 from speakwise.domain.value_objects.word import Word
+from speakwise.infrastructure.config import Settings
 
 TAXA_AMOSTRAGEM_HZ = 16_000
 
@@ -86,3 +88,16 @@ class FasterWhisperTranscriber:
                 if texto:
                     confianca = min(1.0, max(0.0, palavra.probability))
                     yield Word(texto, palavra.start, palavra.end, confianca)
+
+
+def build_whisper_transcriber(
+    settings: Settings,
+    config: SpeechConfig,
+    model_class: Callable[..., SpeechModel] = WhisperModel,
+) -> FasterWhisperTranscriber:
+    def carregar() -> SpeechModel:
+        return model_class(
+            settings.whisper_model, device="cpu", compute_type=settings.whisper_compute_type
+        )
+
+    return FasterWhisperTranscriber(carregar, config.vicios)

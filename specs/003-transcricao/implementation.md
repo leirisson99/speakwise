@@ -46,3 +46,9 @@ Sem trabalho iniciado.
 - Vermelho: 2 falhas (o carregador era chamado a cada transcrição); o teste de construção já passava.
 - Verde: modelo guardado no primeiro uso e `threading.Lock` em volta do carregamento e da transcrição. Os segmentos do `faster-whisper` são um gerador preguiçoso, então são consumidos dentro da trava.
 - Verificado repetindo o teste de threads 3 vezes sem falhas.
+
+## T8 — Fábrica a partir das Settings (2026-12-15)
+
+- Testes: `build_whisper_transcriber` usa modelo e `compute_type` das `Settings` (classe de modelo falsa; nada é baixado nem carregado na construção) e passa os vícios da `SpeechConfig` ao prompt.
+- Vermelho: `ImportError: cannot import name 'build_whisper_transcriber'`.
+- Verde: fábrica com a classe do modelo injetável (padrão `WhisperModel`), `device="cpu"`.

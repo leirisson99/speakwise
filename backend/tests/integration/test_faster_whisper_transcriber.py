@@ -1,15 +1,18 @@
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 
 from speakwise.application.ports.transcriber import Transcricao
 from speakwise.domain.errors import InvalidAudio, NoSpeechDetected
+from speakwise.domain.value_objects.speech_config import SpeechConfig
 from speakwise.domain.value_objects.word import Word
+from speakwise.infrastructure.config import Settings
 from speakwise.infrastructure.transcription.faster_whisper_transcriber import (
     FasterWhisperTranscriber,
+    build_whisper_transcriber,
     decodificar_audio,
     montar_prompt,
 )
@@ -186,3 +189,42 @@ def test_carrega_o_modelo_uma_unica_vez_com_chamadas_simultaneas(tmp_path: Path)
         list(pool.map(lambda _: transcritor.transcrever(wav), range(4)))
 
     assert carregador.vezes == 1
+
+
+class FakeWhisperModelClass:
+    instancias: ClassVar[list[dict[str, Any]]] = []
+
+    def __init__(self, tamanho: str, **opcoes: Any) -> None:
+        self.instancias.append({"tamanho": tamanho, **opcoes})
+
+    def transcribe(self, audio: Any, **opcoes: Any) -> tuple[list[FakeWhisperSegment], None]:
+        return [segmento(FakeWhisperWord(" oi", 0.0, 0.2, 0.9))], None
+
+
+def test_build_usa_modelo_e_compute_type_das_settings(tmp_path: Path) -> None:
+    FakeWhisperModelClass.instancias.clear()
+    settings = Settings(_env_file=None, whisper_model="tiny", whisper_compute_type="int8")
+
+    transcritor = build_whisper_transcriber(settings, SpeechConfig(), FakeWhisperModelClass)
+    assert FakeWhisperModelClass.instancias == []
+
+    transcrever(transcritor, tmp_path)
+
+    assert FakeWhisperModelClass.instancias == [
+        {"tamanho": "tiny", "device": "cpu", "compute_type": "int8"}
+    ]
+
+
+def test_build_passa_os_vicios_da_config_ao_prompt(tmp_path: Path) -> None:
+    modelo = FakeSpeechModel([segmento(FakeWhisperWord(" oi", 0.0, 0.2, 0.9))])
+
+    class ClasseQueDevolveOModelo:
+        def __new__(cls, *_: Any, **__: Any) -> FakeSpeechModel:  # type: ignore[misc]
+            return modelo
+
+    transcritor = build_whisper_transcriber(
+        Settings(_env_file=None), SpeechConfig(vicios=frozenset({"pois"})), ClasseQueDevolveOModelo
+    )
+    transcrever(transcritor, tmp_path)
+
+    assert "pois" in modelo.chamadas[0]["initial_prompt"]

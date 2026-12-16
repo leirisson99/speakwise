@@ -26,7 +26,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
 - [x] **T7 — Modelo carregado uma vez** (RF-05, CA-05)
   - Testes: `::test_carrega_o_modelo_uma_unica_vez_em_chamadas_seguidas`, `::test_carrega_o_modelo_uma_unica_vez_com_chamadas_simultaneas`, `::test_construir_o_transcritor_nao_carrega_o_modelo`.
   - Commit: `feat: carregamento preguiçoso e único do modelo`
-- [ ] **T8 — Fábrica a partir das Settings** (RF-03)
+- [x] **T8 — Fábrica a partir das Settings** (RF-03)
   - Teste: `::test_build_usa_modelo_e_compute_type_das_settings` (loader falso, sem baixar modelo).
   - Commit: `feat: build_whisper_transcriber`
 - [ ] **T9 — Whisper real** (CA-02, CA-03; **depende da sua gravação**)
