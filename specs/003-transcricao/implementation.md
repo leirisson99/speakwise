@@ -15,3 +15,9 @@ Sem trabalho iniciado.
 - Vermelho: `TypeError: open() got an unexpected keyword argument 'metadata_errors'`, com o `av` 19.1.0.
 - Verde: `av>=16,<19` no `pyproject.toml` (`uv sync` instalou o 18.1.1) e `decodificar_audio` em `faster_whisper_transcriber.py`.
 - Apoio: override do mypy para `faster_whisper` (sem tipos publicados); o valor retornado é anotado no adaptador.
+
+## T3 — Arquivo que não é áudio (2026-12-15)
+
+- Testes: `test_arquivo_que_nao_e_audio_lanca_invalid_audio` (texto e arquivo vazio).
+- Vermelho: `av.error.InvalidDataError` vazando do PyAV.
+- Verde: `decodificar_audio` captura `av.error.FFmpegError` (exceção específica, não `Exception`) e lança `InvalidAudio`. `NoSpeechDetected` e `InvalidAudio` já existiam desde a T1.

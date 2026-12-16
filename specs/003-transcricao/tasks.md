@@ -10,7 +10,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
   - Teste: `tests/integration/test_faster_whisper_transcriber.py::test_decodifica_wav_gerado_por_codigo`. Vermelho esperado: `TypeError ... metadata_errors` com o `av` 19.
   - Código: `pyproject.toml` (`av>=16,<19`), `uv.lock`; esqueleto do transcritor.
   - Commit: `fix: fixa o PyAV abaixo da 19 por incompatibilidade com o faster-whisper`
-- [ ] **T3 — Arquivo que não é áudio** (RF-06, CA-04)
+- [x] **T3 — Arquivo que não é áudio** (RF-06, CA-04)
   - Teste: `::test_arquivo_que_nao_e_audio_lanca_invalid_audio`.
   - Código: `domain/errors.py` (`InvalidAudio`, `NoSpeechDetected`), tratamento de `av.error.FFmpegError`.
   - Commit: `feat: transcritor rejeita arquivo que não é áudio`
