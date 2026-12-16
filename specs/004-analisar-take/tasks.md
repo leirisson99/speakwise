@@ -40,7 +40,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T11 — Catálogo de textos** (RF-07, CA-10)
   - Testes: `test_json_text_catalog.py::test_lista_os_textos_do_arquivo`, `::test_busca_por_id`, `::test_busca_inexistente_devolve_none`, `::test_textos_versionados_sao_validos`. Cria `backend/textos/textos.json`.
   - Commit: `feat: JsonTextCatalog com textos iniciais`
-- [ ] **T12 — Relógio e gerador de ids**
+- [x] **T12 — Relógio e gerador de ids**
   - Testes: `test_system_adapters.py::test_relogio_devolve_hora_utc_com_fuso`, `::test_ids_sao_unicos_e_em_formato_uuid`.
   - Commit: `feat: SystemClock e UuidIdGenerator`
 

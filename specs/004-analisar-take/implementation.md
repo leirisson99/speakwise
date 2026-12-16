@@ -70,3 +70,8 @@ Diário de 2026-12-15.
 - Testes (`tests/integration/test_json_text_catalog.py`): lista os textos do arquivo, busca por id, id inexistente devolve `None`, e o `textos.json` versionado tem 3 ou mais textos, ids únicos e conteúdo não vazio.
 - Vermelho: `ModuleNotFoundError: speakwise.infrastructure.catalog`. Verde: `JsonTextCatalog` (lê o arquivo na construção) e `backend/textos/textos.json` com três textos em português escritos por mim; edite à vontade.
 - Pasta nova `infrastructure/catalog/` (fora da árvore do CLAUDE.md; a árvore é atualizada no fechamento).
+
+## T12 — Relógio e gerador de ids
+
+- Testes (`tests/integration/test_system_adapters.py`): o relógio devolve hora UTC com fuso e próxima de agora; 100 ids são únicos e todos UUID versão 4.
+- Vermelho: `ModuleNotFoundError: speakwise.infrastructure.clock`. Verde: `SystemClock` e `UuidIdGenerator`.
