@@ -8,3 +8,11 @@ class InvalidValue(SpeakwiseError):
 
 class EmptyReference(SpeakwiseError):
     """O texto de referência não tem nenhuma palavra."""
+
+
+class NoSpeechDetected(SpeakwiseError):
+    """O áudio não contém fala reconhecível."""
+
+
+class InvalidAudio(SpeakwiseError):
+    """O arquivo enviado não é um áudio legível."""

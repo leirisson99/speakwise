@@ -2,7 +2,7 @@
 
 Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho → verde → refatorar e termina em commit.
 
-- [ ] **T1 — Porta `Transcriber` e `FakeTranscriber`** (RF-01, RF-02, CA-01)
+- [x] **T1 — Porta `Transcriber` e `FakeTranscriber`** (RF-01, RF-02, CA-01)
   - Testes: `tests/unit/application/test_fake_transcriber.py::test_devolve_as_palavras_configuradas`, `::test_lanca_o_erro_configurado`, `::test_transcricao_rejeita_duracao_negativa`.
   - Código: `application/ports/transcriber.py`, `tests/fakes.py`.
   - Commit: `feat: porta Transcriber e FakeTranscriber`
