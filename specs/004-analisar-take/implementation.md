@@ -64,3 +64,9 @@ Diário de 2026-12-15.
 - Testes (`tests/integration/test_local_audio_storage.py`): nome gerado e distinto a cada gravação, extensão sanitizada (`.WEBM` vira `.webm`; `../../etc/passwd`, `webm`, `.` e vazio viram `.bin`), cria a pasta, remover apaga, remover inexistente não falha, remover fora da pasta é ignorado.
 - Vermelho: `ModuleNotFoundError: ...local_audio_storage`. Verde: `LocalAudioStorage` com `uuid4().hex` e validação da extensão por regex.
 - Extras além do plano: pasta criada se não existir e remoção de arquivo inexistente.
+
+## T11 — Catálogo de textos (RF-07, CA-10)
+
+- Testes (`tests/integration/test_json_text_catalog.py`): lista os textos do arquivo, busca por id, id inexistente devolve `None`, e o `textos.json` versionado tem 3 ou mais textos, ids únicos e conteúdo não vazio.
+- Vermelho: `ModuleNotFoundError: speakwise.infrastructure.catalog`. Verde: `JsonTextCatalog` (lê o arquivo na construção) e `backend/textos/textos.json` com três textos em português escritos por mim; edite à vontade.
+- Pasta nova `infrastructure/catalog/` (fora da árvore do CLAUDE.md; a árvore é atualizada no fechamento).

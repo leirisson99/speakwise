@@ -37,7 +37,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T10 — Armazenamento de áudio** (RF-06)
   - Testes: `test_local_audio_storage.py::test_grava_com_nome_gerado_pelo_sistema`, `::test_sanitiza_a_extensao`, `::test_remover_apaga_o_arquivo`, `::test_remover_ignora_caminho_fora_da_pasta`.
   - Commit: `feat: LocalAudioStorage`
-- [ ] **T11 — Catálogo de textos** (RF-07, CA-10)
+- [x] **T11 — Catálogo de textos** (RF-07, CA-10)
   - Testes: `test_json_text_catalog.py::test_lista_os_textos_do_arquivo`, `::test_busca_por_id`, `::test_busca_inexistente_devolve_none`, `::test_textos_versionados_sao_validos`. Cria `backend/textos/textos.json`.
   - Commit: `feat: JsonTextCatalog com textos iniciais`
 - [ ] **T12 — Relógio e gerador de ids**

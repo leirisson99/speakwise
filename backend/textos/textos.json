@@ -1,0 +1,17 @@
+[
+  {
+    "id": "apresentacao-pessoal",
+    "titulo": "Apresentação pessoal",
+    "conteudo": "Olá, eu me chamo assim e hoje quero falar um pouco sobre o meu trabalho. Eu gosto de resolver problemas com calma, explicar as ideias de forma simples e ouvir as pessoas com atenção. Meu objetivo é falar com clareza, sem pressa, e deixar cada frase chegar inteira até quem está me ouvindo."
+  },
+  {
+    "id": "noticia-curta",
+    "titulo": "Notícia curta",
+    "conteudo": "A prefeitura anunciou nesta manhã que o novo parque da cidade será aberto ao público no próximo sábado. O espaço tem trilhas, uma área para piqueniques e um lago com patos. A entrada é gratuita, e os visitantes poderão usar o estacionamento durante todo o fim de semana."
+  },
+  {
+    "id": "explicando-uma-ideia",
+    "titulo": "Explicando uma ideia",
+    "conteudo": "Imagine que uma conversa é como uma ponte. Cada palavra é uma tábua, e as pausas são os apoios que seguram a estrutura. Se eu falo rápido demais, as tábuas se amontoam. Se eu faço pausas no lugar certo, quem escuta atravessa com segurança e chega ao final da ideia sem se perder."
+  }
+]
