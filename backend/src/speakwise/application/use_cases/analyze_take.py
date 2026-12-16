@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 
 from speakwise.application.dto.analyze_take import AnalyzeTakeInput
 from speakwise.application.ports.audio_storage import AudioStorage
@@ -6,10 +7,10 @@ from speakwise.application.ports.clock import Clock
 from speakwise.application.ports.id_generator import IdGenerator
 from speakwise.application.ports.session_repository import SessionRepository
 from speakwise.application.ports.text_catalog import TextCatalog
-from speakwise.application.ports.transcriber import Transcriber
+from speakwise.application.ports.transcriber import Transcriber, Transcricao
 from speakwise.domain.entities.practice_session import PracticeSession
 from speakwise.domain.entities.practice_text import PracticeText
-from speakwise.domain.errors import PracticeTextNotFound
+from speakwise.domain.errors import PracticeTextNotFound, SpeakwiseError
 from speakwise.domain.services.reference_comparator import ReferenceComparator
 from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
 from speakwise.domain.value_objects.take_limits import TakeLimits
@@ -40,7 +41,7 @@ class AnalyzeTake:
     def executar(self, entrada: AnalyzeTakeInput) -> PracticeSession:
         texto = self._texto_de_referencia(entrada.texto_id)
         caminho = self._ports.audio_storage.salvar(entrada.audio, entrada.extensao_audio)
-        transcricao = self._ports.transcriber.transcrever(caminho)
+        transcricao = self._transcrever(caminho)
         comparacao = (
             self._rules.reference_comparator.comparar(texto.conteudo, transcricao.palavras)
             if texto
@@ -66,3 +67,10 @@ class AnalyzeTake:
         if texto is None:
             raise PracticeTextNotFound("O texto de treino escolhido não existe.")
         return texto
+
+    def _transcrever(self, caminho: Path) -> Transcricao:
+        try:
+            return self._ports.transcriber.transcrever(caminho)
+        except SpeakwiseError:
+            self._ports.audio_storage.remover(caminho)
+            raise

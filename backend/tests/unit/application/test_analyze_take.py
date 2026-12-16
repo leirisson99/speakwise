@@ -12,7 +12,12 @@ from speakwise.application.use_cases.analyze_take import (
     AnalyzeTakeRules,
 )
 from speakwise.domain.entities.practice_text import PracticeText
-from speakwise.domain.errors import PracticeTextNotFound, SpeakwiseError
+from speakwise.domain.errors import (
+    InvalidAudio,
+    NoSpeechDetected,
+    PracticeTextNotFound,
+    SpeakwiseError,
+)
 from speakwise.domain.services.reference_comparator import ReferenceComparator
 from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
 from speakwise.domain.value_objects.take_limits import TakeLimits
@@ -116,3 +121,15 @@ def test_texto_inexistente_nao_salva_audio_nem_sessao() -> None:
     assert cenario.armazenamento.removidos == []
     assert cenario.sessoes.sessoes == {}
     assert cenario.transcritor.caminhos_recebidos == []
+
+
+@pytest.mark.parametrize("erro", [NoSpeechDetected("Sem fala."), InvalidAudio("Áudio inválido.")])
+def test_falha_na_transcricao_nao_persiste_e_remove_o_audio(erro: SpeakwiseError) -> None:
+    cenario = montar(erro=erro)
+
+    with pytest.raises(type(erro)):
+        cenario.caso_de_uso.executar(entrada())
+
+    assert cenario.sessoes.sessoes == {}
+    assert cenario.armazenamento.arquivos == {}
+    assert len(cenario.armazenamento.removidos) == 1

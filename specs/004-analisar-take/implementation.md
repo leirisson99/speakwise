@@ -32,3 +32,9 @@ Diário de 2026-12-15.
 - Testes: `test_texto_inexistente_lanca_erro` e `test_texto_inexistente_nao_salva_audio_nem_sessao` (nenhum arquivo salvo ou removido, nenhuma sessão, transcritor não chamado).
 - Vermelho: 2 falhas (o caso de uso seguia sem texto, salvava o áudio e a sessão).
 - Verde: `_texto_de_referencia` lança `PracticeTextNotFound` antes de qualquer efeito.
+
+## T6 — Falha de transcrição
+
+- Testes: `NoSpeechDetected` e `InvalidAudio` do transcritor não persistem a sessão e removem o áudio já salvo (arquivo some do armazenamento, uma remoção registrada).
+- Vermelho: 2 falhas (o áudio ficava no armazenamento). Verde: `_transcrever` captura `SpeakwiseError` (exceção de domínio, não `Exception`), remove o áudio e relança.
+- Decisão: `remover` entrou na porta `AudioStorage` desde a T3, como previsto no plano.

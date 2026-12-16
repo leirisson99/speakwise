@@ -20,7 +20,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T5 — Texto inexistente** (CA-03)
   - Testes: `::test_texto_inexistente_lanca_erro`, `::test_texto_inexistente_nao_salva_audio_nem_sessao`.
   - Commit: `feat: AnalyzeTake valida o texto antes de salvar`
-- [ ] **T6 — Falha de transcrição** (CA-04)
+- [x] **T6 — Falha de transcrição** (CA-04)
   - Testes: `::test_sem_fala_nao_persiste_a_sessao_e_remove_o_audio`, `::test_audio_invalido_remove_o_audio`.
   - Commit: `feat: AnalyzeTake desfaz o áudio quando a transcrição falha`
 - [ ] **T7 — Take longo demais** (RF-11, CA-11)
