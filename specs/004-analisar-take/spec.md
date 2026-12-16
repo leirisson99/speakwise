@@ -46,3 +46,13 @@ Primeiro fluxo ponta a ponta: o frontend envia o áudio (e opcionalmente o texto
 ## Fora de escopo
 
 Momentos (007), feedback do LLM (008), listagem de sessões (009), autenticação.
+
+## Adendo após o portão 1 (2026-12-15)
+
+Ao escrever o plano, tratei como decisões os padrões propostos nas questões 2 e 3, que a aprovação deixou valer. Isso cria comportamento que as RF/CA acima não descreviam, então fica registrado aqui. **Peço confirmação, ou ajuste, no portão 2.**
+
+- **RF-11** Duração máxima do take: 300 s (configurável em `MAX_TAKE_SECONDS`). Acima disso, `TakeTooLong` → 422, e o áudio salvo é removido.
+- **RF-12** Tamanho máximo do áudio: 25 MB (configurável em `MAX_AUDIO_MB`). Acima disso, `AudioTooLarge` → 413, sem salvar nada.
+- **RF-13** O áudio é mantido depois da análise, sem limpeza automática.
+- **CA-11** Dado um take mais longo que o limite, então 422, nada é persistido e o arquivo de áudio não permanece.
+- **CA-12** Dado um upload maior que o limite, então 413 e nenhum arquivo é gravado.

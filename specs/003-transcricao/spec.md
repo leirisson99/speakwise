@@ -30,3 +30,8 @@ Porta `Transcriber` na camada `application` e adaptador `FasterWhisperTranscribe
 ## Fora de escopo
 
 Escolha dinâmica de modelo, GPU, streaming de transcrição.
+
+## Resolução das questões em aberto (2026-12-15, ao escrever o plano)
+
+1. **ffmpeg:** não é necessário no sistema. O PyAV, dependência do `faster-whisper`, traz as bibliotecas de decodificação (verificado com um `webm/opus`). Atenção: o `faster-whisper` 1.2.1 é incompatível com o PyAV 19; o plano fixa `av>=16,<19`.
+2. **Fixture de fala:** continua dependendo de uma gravação sua de uns 5 s (`webm`) com a frase escrita ao lado. O áudio de silêncio é gerado por código.
