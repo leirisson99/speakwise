@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Segredos e dados locais
+.env
+backend/data/
+
+# Node
+node_modules/
+.next/
+
+# Claude Code (pessoal)
+.claude/settings.local.json
