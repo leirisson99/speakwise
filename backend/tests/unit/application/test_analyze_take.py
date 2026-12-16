@@ -17,6 +17,7 @@ from speakwise.domain.errors import (
     NoSpeechDetected,
     PracticeTextNotFound,
     SpeakwiseError,
+    TakeTooLong,
 )
 from speakwise.domain.services.reference_comparator import ReferenceComparator
 from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
@@ -133,3 +134,21 @@ def test_falha_na_transcricao_nao_persiste_e_remove_o_audio(erro: SpeakwiseError
     assert cenario.sessoes.sessoes == {}
     assert cenario.armazenamento.arquivos == {}
     assert len(cenario.armazenamento.removidos) == 1
+
+
+def test_take_acima_do_limite_lanca_erro_e_remove_o_audio() -> None:
+    cenario = montar(duracao_s=300.1, limites=TakeLimits(max_duracao_s=300.0))
+
+    with pytest.raises(TakeTooLong):
+        cenario.caso_de_uso.executar(entrada())
+
+    assert cenario.sessoes.sessoes == {}
+    assert cenario.armazenamento.arquivos == {}
+
+
+def test_take_exatamente_no_limite_e_aceito() -> None:
+    cenario = montar(duracao_s=300.0, limites=TakeLimits(max_duracao_s=300.0))
+
+    sessao = cenario.caso_de_uso.executar(entrada())
+
+    assert sessao.duracao_s == 300.0

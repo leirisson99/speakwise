@@ -23,7 +23,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T6 — Falha de transcrição** (CA-04)
   - Testes: `::test_sem_fala_nao_persiste_a_sessao_e_remove_o_audio`, `::test_audio_invalido_remove_o_audio`.
   - Commit: `feat: AnalyzeTake desfaz o áudio quando a transcrição falha`
-- [ ] **T7 — Take longo demais** (RF-11, CA-11)
+- [x] **T7 — Take longo demais** (RF-11, CA-11)
   - Testes: `::test_take_acima_do_limite_lanca_erro_e_remove_o_audio`, `::test_take_exatamente_no_limite_e_aceito`.
   - Commit: `feat: limita a duração do take`
 - [ ] **T8 — `GetSession` e `ListPracticeTexts`** (RF-04, CA-09, CA-10 na aplicação)

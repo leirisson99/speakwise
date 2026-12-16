@@ -10,7 +10,7 @@ from speakwise.application.ports.text_catalog import TextCatalog
 from speakwise.application.ports.transcriber import Transcriber, Transcricao
 from speakwise.domain.entities.practice_session import PracticeSession
 from speakwise.domain.entities.practice_text import PracticeText
-from speakwise.domain.errors import PracticeTextNotFound, SpeakwiseError
+from speakwise.domain.errors import PracticeTextNotFound, SpeakwiseError, TakeTooLong
 from speakwise.domain.services.reference_comparator import ReferenceComparator
 from speakwise.domain.services.speech_analyzer import SpeechAnalyzer
 from speakwise.domain.value_objects.take_limits import TakeLimits
@@ -70,7 +70,10 @@ class AnalyzeTake:
 
     def _transcrever(self, caminho: Path) -> Transcricao:
         try:
-            return self._ports.transcriber.transcrever(caminho)
+            transcricao = self._ports.transcriber.transcrever(caminho)
+            if transcricao.duracao_s > self._rules.limits.max_duracao_s:
+                raise TakeTooLong("O take passa da duração máxima permitida.")
         except SpeakwiseError:
             self._ports.audio_storage.remover(caminho)
             raise
+        return transcricao

@@ -38,3 +38,9 @@ Diário de 2026-12-15.
 - Testes: `NoSpeechDetected` e `InvalidAudio` do transcritor não persistem a sessão e removem o áudio já salvo (arquivo some do armazenamento, uma remoção registrada).
 - Vermelho: 2 falhas (o áudio ficava no armazenamento). Verde: `_transcrever` captura `SpeakwiseError` (exceção de domínio, não `Exception`), remove o áudio e relança.
 - Decisão: `remover` entrou na porta `AudioStorage` desde a T3, como previsto no plano.
+
+## T7 — Take longo demais (RF-11, CA-11)
+
+- Testes: take de 300,1 s com limite de 300 s lança `TakeTooLong`, não persiste e remove o áudio; take de exatamente 300 s é aceito.
+- Vermelho: 1 falha (o take longo era aceito); o teste do limite exato já passava. Verde: a checagem entrou em `_transcrever`, dentro do mesmo `try`, para reaproveitar a remoção do áudio.
+- `TakeTooLong` criado em `domain/errors.py`.

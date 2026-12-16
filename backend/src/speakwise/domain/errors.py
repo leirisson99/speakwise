@@ -20,3 +20,7 @@ class InvalidAudio(SpeakwiseError):
 
 class PracticeTextNotFound(SpeakwiseError):
     """O texto de treino pedido não existe no catálogo."""
+
+
+class TakeTooLong(SpeakwiseError):
+    """O take passa da duração máxima permitida."""
