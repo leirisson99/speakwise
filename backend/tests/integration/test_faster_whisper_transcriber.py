@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -8,6 +9,7 @@ from speakwise.domain.value_objects.word import Word
 from speakwise.infrastructure.transcription.faster_whisper_transcriber import (
     FasterWhisperTranscriber,
     decodificar_audio,
+    montar_prompt,
 )
 from tests.audio_fixtures import TAXA_HZ, escrever_wav_de_silencio
 from tests.fakes import FakeSpeechModel, FakeWhisperSegment, FakeWhisperWord
@@ -98,3 +100,35 @@ def test_duracao_vem_do_audio_decodificado(tmp_path: Path) -> None:
     resultado = transcrever(transcritor, tmp_path, segundos=2.0)
 
     assert resultado.duracao_s == pytest.approx(2.0, abs=0.05)
+
+
+def chamar_e_devolver_opcoes(tmp_path: Path, vicios: frozenset[str]) -> dict[str, Any]:
+    modelo = FakeSpeechModel([segmento(FakeWhisperWord(" oi", 0.0, 0.2, 0.9))])
+    FasterWhisperTranscriber(lambda: modelo, vicios).transcrever(
+        escrever_wav_de_silencio(tmp_path / "audio.wav", segundos=1.0)
+    )
+    return modelo.chamadas[0]
+
+
+def test_initial_prompt_contem_os_vicios_configurados(tmp_path: Path) -> None:
+    opcoes = chamar_e_devolver_opcoes(tmp_path, frozenset({"né", "tipo"}))
+
+    assert "né" in opcoes["initial_prompt"]
+    assert "tipo" in opcoes["initial_prompt"]
+
+
+def test_pede_portugues_e_timestamps_por_palavra(tmp_path: Path) -> None:
+    opcoes = chamar_e_devolver_opcoes(tmp_path, frozenset())
+
+    assert opcoes["language"] == "pt"
+    assert opcoes["word_timestamps"] is True
+
+
+def test_montar_prompt_e_deterministico() -> None:
+    assert montar_prompt(frozenset({"tipo", "né", "hum"})) == montar_prompt(
+        frozenset({"hum", "né", "tipo"})
+    )
+
+
+def test_montar_prompt_sem_vicios_nao_tem_lista() -> None:
+    assert montar_prompt(frozenset()) == ""

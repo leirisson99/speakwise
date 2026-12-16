@@ -28,3 +28,9 @@ Sem trabalho iniciado.
 - Vermelho: `ImportError: cannot import name 'FasterWhisperTranscriber'`.
 - Verde: `FasterWhisperTranscriber(model_loader, vicios)` com `SpeechModel` (`Protocol` mínimo). O `initial_prompt` entrou provisório (`""`) e a T5 o preenche.
 - Extra além do plano: teste do segmento sem palavras (`words=None`).
+
+## T5 — Prompt com os vícios e parâmetros (2026-12-15)
+
+- Testes: prompt contém os vícios configurados, pede `language="pt"` e `word_timestamps=True`, `montar_prompt` determinístico e vazio sem vícios.
+- Vermelho: `ImportError: cannot import name 'montar_prompt'`.
+- Verde: `montar_prompt` (vícios ordenados; comentário explica por que o prompt existe) e o transcritor o repassa ao modelo.

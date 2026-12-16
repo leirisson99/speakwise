@@ -41,6 +41,14 @@ def decodificar_audio(caminho: Path) -> NDArray[np.float32]:
     return audio
 
 
+def montar_prompt(vicios: Collection[str]) -> str:
+    # Sem este prompt o Whisper tende a "limpar" hesitações como "hum" e "né", e perderíamos
+    # justamente o que o Speakwise mede. Ordenar mantém a chamada reproduzível.
+    if not vicios:
+        return ""
+    return "Transcrição fiel, com hesitações: " + ", ".join(sorted(vicios)) + "."
+
+
 class FasterWhisperTranscriber:
     def __init__(self, model_loader: Callable[[], SpeechModel], vicios: Collection[str]) -> None:
         self._model_loader = model_loader
@@ -52,7 +60,7 @@ class FasterWhisperTranscriber:
             audio,
             language="pt",
             word_timestamps=True,
-            initial_prompt="",
+            initial_prompt=montar_prompt(self._vicios),
             vad_filter=True,
         )
         return Transcricao(

@@ -17,7 +17,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
 - [x] **T4 — Tradução dos segmentos em `Word`** (RF-03)
   - Testes: `::test_traduz_palavras_com_tempo_e_confianca`, `::test_remove_espaco_inicial_e_descarta_palavras_vazias`, `::test_limita_a_confianca_ao_intervalo_0_a_1`, `::test_duracao_vem_do_audio_decodificado`.
   - Commit: `feat: transcritor traduz segmentos do Whisper em Word`
-- [ ] **T5 — Prompt com os vícios e parâmetros** (RF-03, RF-04, CA-06)
+- [x] **T5 — Prompt com os vícios e parâmetros** (RF-03, RF-04, CA-06)
   - Testes: `::test_initial_prompt_contem_os_vicios_configurados`, `::test_pede_portugues_e_timestamps_por_palavra`, `::test_montar_prompt_e_deterministico`.
   - Commit: `feat: initial_prompt do Whisper com os vícios de linguagem`
 - [ ] **T6 — Áudio sem fala** (RF-06, CA-03 com modelo falso)
