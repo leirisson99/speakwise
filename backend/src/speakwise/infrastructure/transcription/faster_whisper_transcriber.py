@@ -1,3 +1,4 @@
+import threading
 from collections.abc import Callable, Collection, Iterable, Sequence
 from pathlib import Path
 from typing import Any, Protocol
@@ -53,20 +54,29 @@ class FasterWhisperTranscriber:
     def __init__(self, model_loader: Callable[[], SpeechModel], vicios: Collection[str]) -> None:
         self._model_loader = model_loader
         self._vicios = vicios
+        self._modelo: SpeechModel | None = None
+        # Rotas rodam em threads: a trava evita carregar o modelo duas vezes e usá-lo em paralelo.
+        self._trava = threading.Lock()
 
     def transcrever(self, caminho_audio: Path) -> Transcricao:
         audio = decodificar_audio(caminho_audio)
-        segmentos, _ = self._model_loader().transcribe(
-            audio,
-            language="pt",
-            word_timestamps=True,
-            initial_prompt=montar_prompt(self._vicios),
-            vad_filter=True,
-        )
-        palavras = tuple(self._palavras(segmentos))
+        with self._trava:
+            segmentos, _ = self._modelo_carregado().transcribe(
+                audio,
+                language="pt",
+                word_timestamps=True,
+                initial_prompt=montar_prompt(self._vicios),
+                vad_filter=True,
+            )
+            palavras = tuple(self._palavras(segmentos))
         if not palavras:
             raise NoSpeechDetected("Não foi possível ouvir fala no áudio.")
         return Transcricao(palavras=palavras, duracao_s=len(audio) / TAXA_AMOSTRAGEM_HZ)
+
+    def _modelo_carregado(self) -> SpeechModel:
+        if self._modelo is None:
+            self._modelo = self._model_loader()
+        return self._modelo
 
     @staticmethod
     def _palavras(segmentos: Iterable[_SegmentoDoModelo]) -> Iterable[Word]:

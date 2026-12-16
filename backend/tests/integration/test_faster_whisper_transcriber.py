@@ -1,3 +1,5 @@
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -143,3 +145,44 @@ def test_resultado_sem_palavras_lanca_no_speech_detected(
 ) -> None:
     with pytest.raises(NoSpeechDetected):
         transcrever(transcritor_com(segmentos), tmp_path)
+
+
+class CarregadorContador:
+    def __init__(self, atraso_s: float = 0.0) -> None:
+        self.vezes = 0
+        self._atraso_s = atraso_s
+
+    def __call__(self) -> FakeSpeechModel:
+        self.vezes += 1
+        time.sleep(self._atraso_s)
+        return FakeSpeechModel([segmento(FakeWhisperWord(" oi", 0.0, 0.2, 0.9))])
+
+
+def test_construir_o_transcritor_nao_carrega_o_modelo() -> None:
+    carregador = CarregadorContador()
+
+    FasterWhisperTranscriber(carregador, frozenset())
+
+    assert carregador.vezes == 0
+
+
+def test_carrega_o_modelo_uma_unica_vez_em_chamadas_seguidas(tmp_path: Path) -> None:
+    carregador = CarregadorContador()
+    transcritor = FasterWhisperTranscriber(carregador, frozenset())
+    wav = escrever_wav_de_silencio(tmp_path / "audio.wav", segundos=1.0)
+
+    transcritor.transcrever(wav)
+    transcritor.transcrever(wav)
+
+    assert carregador.vezes == 1
+
+
+def test_carrega_o_modelo_uma_unica_vez_com_chamadas_simultaneas(tmp_path: Path) -> None:
+    carregador = CarregadorContador(atraso_s=0.1)
+    transcritor = FasterWhisperTranscriber(carregador, frozenset())
+    wav = escrever_wav_de_silencio(tmp_path / "audio.wav", segundos=1.0)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(lambda _: transcritor.transcrever(wav), range(4)))
+
+    assert carregador.vezes == 1

@@ -39,3 +39,10 @@ Sem trabalho iniciado.
 
 - Testes: sem segmentos, segmento sem palavras e palavra só de espaço lançam `NoSpeechDetected` (modelo falso).
 - Vermelho: 3 falhas (o transcritor devolvia uma transcrição vazia). Verde: `NoSpeechDetected` quando não há palavras.
+
+## T7 — Modelo carregado uma vez (2026-12-15)
+
+- Testes: construir não carrega o modelo, chamadas seguidas carregam uma vez, quatro chamadas simultâneas (threads) carregam uma vez.
+- Vermelho: 2 falhas (o carregador era chamado a cada transcrição); o teste de construção já passava.
+- Verde: modelo guardado no primeiro uso e `threading.Lock` em volta do carregamento e da transcrição. Os segmentos do `faster-whisper` são um gerador preguiçoso, então são consumidos dentro da trava.
+- Verificado repetindo o teste de threads 3 vezes sem falhas.

@@ -23,7 +23,7 @@ Pré-requisitos: 000, 001 e 002 concluídas. Cada tarefa é um ciclo vermelho �
 - [x] **T6 — Áudio sem fala** (RF-06, CA-03 com modelo falso)
   - Teste: `::test_resultado_sem_palavras_lanca_no_speech_detected`.
   - Commit: `feat: transcritor lança NoSpeechDetected sem palavras`
-- [ ] **T7 — Modelo carregado uma vez** (RF-05, CA-05)
+- [x] **T7 — Modelo carregado uma vez** (RF-05, CA-05)
   - Testes: `::test_carrega_o_modelo_uma_unica_vez_em_chamadas_seguidas`, `::test_carrega_o_modelo_uma_unica_vez_com_chamadas_simultaneas`, `::test_construir_o_transcritor_nao_carrega_o_modelo`.
   - Commit: `feat: carregamento preguiçoso e único do modelo`
 - [ ] **T8 — Fábrica a partir das Settings** (RF-03)
