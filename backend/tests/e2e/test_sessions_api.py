@@ -1,3 +1,6 @@
+import json
+
+import pytest
 from fastapi.testclient import TestClient
 
 from tests.e2e.conftest import Dobles
@@ -38,3 +41,65 @@ def test_o_audio_enviado_chega_ao_armazenamento(
 
     assert list(dobles.armazenamento.arquivos.values()) == [b"bytes-do-audio"]
     assert [c.suffix for c in dobles.armazenamento.arquivos] == [".webm"]
+
+
+def corpo_json(**ajustes: float) -> str:
+    amostra = {
+        "segundo": 0,
+        "contato_visual": 0.8,
+        "cabeca_baixa": 0.1,
+        "maos_visiveis": 0.5,
+        "gestos": 0.3,
+        "postura": 0.9,
+        "sorriso": 0.2,
+    }
+    return json.dumps([{**amostra, **ajustes}, {**amostra, "segundo": 1}])
+
+
+def test_corpo_valido_e_guardado_na_sessao(client_com_dobles: TestClient, dobles: Dobles) -> None:
+    resposta = client_com_dobles.post("/sessions", files=AUDIO, data={"corpo": corpo_json()})
+
+    assert resposta.status_code == 201
+    assert [a["segundo"] for a in resposta.json()["amostras_corporais"]] == [0, 1]
+    assert len(dobles.sessoes.sessoes["sessao-1"].amostras_corporais) == 2
+
+
+@pytest.mark.parametrize("campo", ["contato_visual", "cabeca_baixa", "gestos", "sorriso"])
+def test_proporcao_fora_de_0_a_1_devolve_422(client_com_dobles: TestClient, campo: str) -> None:
+    resposta = client_com_dobles.post(
+        "/sessions", files=AUDIO, data={"corpo": corpo_json(**{campo: 1.5})}
+    )
+
+    assert resposta.status_code == 422
+    assert "erro" in resposta.json()
+
+
+@pytest.mark.parametrize(
+    "corpo", ["isto não é json", "{}", '[{"segundo": 0}]', '[{"segundo": -1}]']
+)
+def test_corpo_malformado_ou_incompleto_devolve_422(
+    client_com_dobles: TestClient, dobles: Dobles, corpo: str
+) -> None:
+    resposta = client_com_dobles.post("/sessions", files=AUDIO, data={"corpo": corpo})
+
+    assert resposta.status_code == 422
+    assert dobles.sessoes.sessoes == {}
+    assert dobles.armazenamento.arquivos == {}
+
+
+def test_campos_extras_do_corpo_sao_ignorados(client_com_dobles: TestClient) -> None:
+    amostras = json.loads(corpo_json())
+    amostras[0]["semRosto"] = True
+
+    resposta = client_com_dobles.post(
+        "/sessions", files=AUDIO, data={"corpo": json.dumps(amostras)}
+    )
+
+    assert resposta.status_code == 201
+
+
+def test_corpo_vazio_equivale_a_sem_corpo(client_com_dobles: TestClient) -> None:
+    resposta = client_com_dobles.post("/sessions", files=AUDIO, data={"corpo": ""})
+
+    assert resposta.status_code == 201
+    assert resposta.json()["amostras_corporais"] == []

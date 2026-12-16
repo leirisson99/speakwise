@@ -89,3 +89,10 @@ Diário de 2026-12-15.
 - Testes (`tests/e2e/test_sessions_api.py`): envio válido devolve 201 com id, texto, duração, ritmo, vícios, clareza e WER; sem texto a comparação vem nula; o áudio chega ao armazenamento com a extensão `.webm`.
 - Vermelho: 3 falhas (a rota não existia). Verde: `api/schemas/sessions.py` (`SessionResponse` e sub-schemas, `para_resposta`), `api/audio_upload.py` (`extensao_do_tipo`), `api/routes/sessions.py` (função síncrona, comentário explica o porquê).
 - Ainda não feito de propósito: corpo corporal (T15), validação de tipo (T16), tamanho (T17), mapeamento de erros (T19).
+
+## T15 — Amostras corporais (CA-07)
+
+- Testes: corpo válido é guardado e devolvido; proporção fora de 0 a 1 (quatro campos) devolve 422 com `erro`; JSON malformado, `{}`, objeto incompleto e segundo negativo devolvem 422 sem salvar áudio nem sessão; campos extras (`semRosto`) são ignorados; corpo vazio equivale a sem corpo.
+- Vermelho: 9 falhas. Verde: `SecondSampleIn` (limites 0 a 1), `interpretar_corpo` (traduz `ValidationError` do Pydantic em `InvalidBodySamples`) e `InvalidBodySamples` mapeado para 422 em `STATUS_POR_ERRO`.
+- Refatoração: a rota ficou com 4 parâmetros (limite do CLAUDE.md: 3). Os campos do formulário foram agrupados em `EnvioDeTake`/`receber_envio` (`api/audio_upload.py`), e a rota ficou com 2.
+- O mapeamento dos demais erros continua na T19.

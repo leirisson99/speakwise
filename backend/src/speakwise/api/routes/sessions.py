@@ -1,10 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends
 
-from speakwise.api.audio_upload import extensao_do_tipo
+from speakwise.api.audio_upload import EnvioDeTake, extensao_do_tipo, receber_envio
 from speakwise.api.dependencies import Container, get_container
-from speakwise.api.schemas.sessions import SessionResponse, para_resposta
+from speakwise.api.schemas.sessions import SessionResponse, interpretar_corpo, para_resposta
 from speakwise.application.dto.analyze_take import AnalyzeTakeInput
 
 router = APIRouter()
@@ -13,14 +13,14 @@ router = APIRouter()
 @router.post("/sessions", status_code=201)
 def criar_sessao(
     container: Annotated[Container, Depends(get_container)],
-    audio: Annotated[UploadFile, File()],
-    texto_id: Annotated[str | None, Form()] = None,
+    envio: Annotated[EnvioDeTake, Depends(receber_envio)],
 ) -> SessionResponse:
     # Função síncrona de propósito: o FastAPI a executa numa thread, e a transcrição
     # (CPU) não trava o servidor.
     entrada = AnalyzeTakeInput(
-        audio=audio.file.read(),
-        extensao_audio=extensao_do_tipo(audio.content_type),
-        texto_id=texto_id,
+        audio=envio.audio.file.read(),
+        extensao_audio=extensao_do_tipo(envio.audio.content_type),
+        texto_id=envio.texto_id,
+        amostras_corporais=interpretar_corpo(envio.corpo),
     )
     return para_resposta(container.analyze_take.executar(entrada))

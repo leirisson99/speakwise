@@ -51,7 +51,7 @@ Pré-requisitos: 003 concluída (portão 3). Cada tarefa é um ciclo vermelho �
 - [x] **T14 — `POST /sessions`** (RF-08, CA-06)
   - Teste: `test_sessions_api.py::test_envio_valido_devolve_201_com_metricas`.
   - Commit: `feat: POST /sessions`
-- [ ] **T15 — Amostras corporais** (CA-07)
+- [x] **T15 — Amostras corporais** (CA-07)
   - Testes: `::test_corpo_valido_e_guardado_na_sessao`, `::test_proporcao_fora_de_0_a_1_devolve_422`, `::test_json_malformado_devolve_422`, `::test_campos_extras_do_corpo_sao_ignorados`.
   - Commit: `feat: POST /sessions aceita as amostras corporais`
 - [ ] **T16 — Só áudio** (RF-10, CA-08)

@@ -1,12 +1,14 @@
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-from speakwise.domain.errors import SpeakwiseError
+from speakwise.domain.errors import InvalidBodySamples, SpeakwiseError
 
 STATUS_PADRAO = 500
 
 # Cada spec registra aqui os seus erros; a tradução para HTTP só existe na camada api.
-STATUS_POR_ERRO: dict[type[SpeakwiseError], int] = {}
+STATUS_POR_ERRO: dict[type[SpeakwiseError], int] = {
+    InvalidBodySamples: 422,
+}
 
 
 def _status_de(erro: SpeakwiseError) -> int:

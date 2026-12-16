@@ -1,3 +1,8 @@
+from dataclasses import dataclass
+from typing import Annotated
+
+from fastapi import File, Form, UploadFile
+
 EXTENSAO_POR_TIPO = {
     "audio/webm": ".webm",
     "audio/ogg": ".ogg",
@@ -7,6 +12,21 @@ EXTENSAO_POR_TIPO = {
     "audio/mp4": ".m4a",
 }
 EXTENSAO_PADRAO = ".bin"
+
+
+@dataclass(frozen=True)
+class EnvioDeTake:
+    audio: UploadFile
+    texto_id: str | None
+    corpo: str | None
+
+
+def receber_envio(
+    audio: Annotated[UploadFile, File()],
+    texto_id: Annotated[str | None, Form()] = None,
+    corpo: Annotated[str | None, Form()] = None,
+) -> EnvioDeTake:
+    return EnvioDeTake(audio=audio, texto_id=texto_id, corpo=corpo)
 
 
 def extensao_do_tipo(content_type: str | None) -> str:

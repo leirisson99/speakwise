@@ -28,3 +28,7 @@ class TakeTooLong(SpeakwiseError):
 
 class SessionNotFound(SpeakwiseError):
     """A sessão pedida não existe."""
+
+
+class InvalidBodySamples(SpeakwiseError):
+    """As amostras corporais enviadas estão malformadas ou fora dos limites."""

@@ -1,8 +1,10 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
 from speakwise.domain.entities.practice_session import PracticeSession
+from speakwise.domain.errors import InvalidBodySamples
+from speakwise.domain.value_objects.second_sample import SecondSample
 
 
 class VicioResponse(BaseModel):
@@ -121,3 +123,28 @@ def para_resposta(sessao: PracticeSession) -> SessionResponse:
             for a in sessao.amostras_corporais
         ],
     )
+
+
+class SecondSampleIn(BaseModel):
+    """Entrada do campo `corpo`; campos desconhecidos (como `semRosto`) são ignorados."""
+
+    segundo: int = Field(ge=0)
+    contato_visual: float = Field(ge=0, le=1)
+    cabeca_baixa: float = Field(ge=0, le=1)
+    maos_visiveis: float = Field(ge=0, le=1)
+    gestos: float = Field(ge=0, le=1)
+    postura: float = Field(ge=0, le=1)
+    sorriso: float = Field(ge=0, le=1)
+
+
+_AMOSTRAS = TypeAdapter(list[SecondSampleIn])
+
+
+def interpretar_corpo(corpo: str | None) -> tuple[SecondSample, ...]:
+    if not corpo:
+        return ()
+    try:
+        amostras = _AMOSTRAS.validate_json(corpo)
+    except ValidationError as erro:
+        raise InvalidBodySamples("As amostras corporais enviadas são inválidas.") from erro
+    return tuple(SecondSample(**amostra.model_dump()) for amostra in amostras)
